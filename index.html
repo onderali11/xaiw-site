@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XaIW – Müzik, moderasyon ve oyun botu</title>
+<meta name="description" content="XaIW: Discord sunucun için müzik çalan, giriş-çıkışları kaydeden, yeni üyeleri karşılayan, ses ve mesaj istatistiği tutan, oyunlar oynatan bot.">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blurple:#5865f2;--blurple-d:#4752c4;--green:#23a559;--yellow:#fee75c;--pink:#eb459e;--red:#da373c;
+--bg:#fff;--bg2:#f2f3f5;--bg3:#e3e5e8;--ink:#060607;--text:#2e3338;--mute:#5c5e66;--line:#d7d9dd;--r:12px}
+html[data-theme=dark]{--bg:#313338;--bg2:#2b2d31;--bg3:#1e1f22;--ink:#fff;--text:#dbdee1;--mute:#b5bac1;--line:#3f4147}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Figtree,system-ui,sans-serif;transition:background .2s,color .2s}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;color:var(--ink);line-height:1.12;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blurple);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg3);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--blurple);display:grid;place-items:center;color:#fff;font:800 15px "Bricolage Grotesque";font-style:normal}
+nav{display:flex;gap:20px;align-items:center;font-weight:500}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--blurple);color:#fff!important;padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Figtree,sans-serif;transition:background .15s}
+.btn:hover{background:var(--blurple-d)}
+.btn.alt{background:var(--bg2);color:var(--ink)!important;border:1px solid var(--line)}
+.btn.alt:hover{background:var(--bg3)}
+nav .btn{padding:8px 18px}
+#tema{background:var(--bg2);border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
+.hero{background:var(--blurple);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:70px;padding-bottom:80px}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,62px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:#eef0ff;max-width:48ch;margin:18px 0 28px;font-size:18px}
+.hero .btn{background:#fff;color:var(--blurple-d)!important}.hero .btn:hover{background:#eef0ff}
+.hero .btn.alt{background:rgba(255,255,255,.16);color:#fff!important;border:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--bg);color:var(--text);border-radius:var(--r);padding:18px;font-size:15px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.msg{display:flex;gap:12px;margin:12px 0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--bg3)}
+.av.b{background:var(--blurple);display:grid;place-items:center;color:#fff;font-weight:800}
+.msg b{color:var(--ink)}
+.tag{background:var(--blurple);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.cmd{background:var(--bg2);border-radius:6px;padding:1px 7px;color:var(--blurple);font-weight:600}
+.embed{border-left:4px solid var(--blurple);background:var(--bg2);border-radius:6px;padding:12px 14px;margin-top:6px}
+.embed small{color:var(--mute)}
+.bar{height:6px;background:var(--bg3);border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.bar span{display:block;height:100%;width:38%;background:var(--blurple);border-radius:9px}
+.bars{display:flex;gap:3px;align-items:end;height:22px;margin-top:8px}
+.bars i{width:4px;background:var(--green);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.1s}.bars i:nth-child(5){animation-delay:.3s}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+section{padding:68px 0}
+.alt-bg{background:var(--bg2)}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 34px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.alt-bg .card{background:var(--bg)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0 0 10px;color:var(--text);font-size:16px}
+.card p:last-child{margin:0}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:var(--blurple);color:#fff}
+.music{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.music ul{padding-left:20px;margin:14px 0 0}.music li{margin:6px 0}
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cmds div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cmds code{color:var(--blurple);font-weight:700;font-size:16px}
+.cmds p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.stat{display:flex;gap:10px;margin-top:8px}.stat div{flex:1;background:var(--bg3);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:20px}.stat small{color:var(--mute)}
+.plans .card{display:flex;flex-direction:column}
+.plans .pop{border:2px solid var(--blurple);background:var(--bg)}
+.price{font:800 38px "Bricolage Grotesque",sans-serif;color:var(--ink);margin:8px 0}.price small{font:500 15px Figtree;color:var(--mute)}
+.plans ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plans li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.plans li::before{content:"✓ ";color:var(--green);font-weight:800}
+.badge{align-self:flex-start;background:var(--yellow);color:#2e3338;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.road{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.road li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.road b{color:var(--ink)}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin:10px 0 0}
+.final{background:var(--blurple);text-align:center;color:#fff}
+.final h2{color:#fff}.final p{color:#eef0ff;margin:0 auto 26px;max-width:52ch}
+.final .btn{background:#fff;color:var(--blurple-d)!important}
+footer{background:var(--bg3);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:16px}
+@media(max-width:800px){.hero .wrap,.music{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars i{animation:none;height:14px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="#"><i>X</i>XaIW</a>
+  <nav>
+    <a href="#neden">Neden XaIW?</a><a href="#muzik">Müzik</a><a href="#ozellikler">Özellikler</a><a href="#fiyatlar">Fiyatlar</a><a href="#sss">SSS</a>
+    <button id="tema" aria-label="Temayı değiştir" title="Açık / koyu tema">◐</button>
+    <a class="btn" data-invite href="#">Sunucuna ekle</a>
+  </nav>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Müzik, moderasyon ve oyun. Hepsi tek botta.</h1>
+    <p>XaIW sunucunda müzik çalar, girişleri ve çıkışları kaydeder, yeni gelenleri karşılar, kimin ne kadar konuştuğunu tutar ve üyelerine oynayabilecekleri oyunlar sunar. Ayarlar web panelinden, kurulum bir dakika.</p>
+    <div class="cta"><a class="btn" data-invite href="#">Discord'a ekle</a><a class="btn alt" href="#muzik">Müzik özelliğine bak</a></div>
+  </div>
+  <div class="panel" aria-hidden="true">
+    <div class="msg"><div class="av"></div><div><b>Elif</b> <small>bugün 21:04</small><br><span class="cmd">/cal</span> şarkı: gece yolculuğu</div></div>
+    <div class="msg"><div class="av b">X</div><div><b>XaIW</b><span class="tag">BOT</span><div class="embed"><b>Şimdi çalıyor</b><br>Gece Yolculuğu<div class="bar"><span></span></div><small>1:24 / 3:41 • Sıra: 3 şarkı</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+    <div class="msg"><div class="av"></div><div><b>Can</b><br>Bir tur blackjack oynayalım mı? <span class="cmd">/blackjack</span></div></div>
+  </div>
+</div></div>
+
+<section id="neden"><div class="wrap">
+  <h2>Neden XaIW'i seçmelisin?</h2>
+  <p class="lead">Bir sunucuda genelde müzik için bir bot, moderasyon için başka bir bot, istatistik için üçüncü bir bot kullanılır. Bu hem kalabalık hem karışıktır. XaIW bu işlerin hepsini tek yerde toplar.</p>
+  <div class="grid" id="why"></div>
+</div></section>
+
+<section id="muzik" class="alt-bg"><div class="wrap music">
+  <div>
+    <h2>Sesli kanalında müzik çal</h2>
+    <p>XaIW'in en sevilen yanı müziği. Bir ses kanalına girip <span class="cmd">/cal</span> yazman yeterli. Bot kanala katılır, şarkıyı çalar ve sıraya ekleyerek devam eder. Arkadaşlarınla sohbet ederken fonda müzik açmak ya da sunucunda bir dinleme gecesi yapmak için ideal.</p>
+    <ul>
+      <li>Şarkı adıyla arayıp hemen çalabilirsin</li>
+      <li>Sıra (kuyruk) ile birden fazla şarkıyı arka arkaya ekleyebilirsin</li>
+      <li>Duraklat, devam et, atla, karıştır ve döngü komutları</li>
+      <li>Ses seviyesini kanal içinden ayarla</li>
+      <li>Ekranda şimdi çalan şarkıyı ve ilerlemeyi gösteren kart</li>
+      <li>Yetki ayarıyla müziği sadece belirli rollere açabilirsin</li>
+    </ul>
+  </div>
+  <div class="panel" aria-hidden="true">
+    <div class="embed"><b>Şimdi çalıyor</b><br>Gece Yolculuğu<div class="bar"><span></span></div><small>1:24 / 3:41</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="embed" style="border-color:var(--green)"><b>Sıradakiler</b><br><small>1. Yaz Akşamı<br>2. Sahil Yolu<br>3. Eski Plak</small></div>
+    <small style="color:var(--mute)">Örnek görünüm</small>
+  </div>
+</div></section>
+
+<section id="ozellikler"><div class="wrap">
+  <h2>Her şey bir arada</h2>
+  <p class="lead">Müziğin yanında sunucunu düzenli tutan, topluluğu canlı tutan araçlar da hazır.</p>
+  <div class="grid" id="features"></div>
+</div></section>
+
+<section class="alt-bg"><div class="wrap">
+  <h2>Komutlar hep elinin altında</h2>
+  <p class="lead">XaIW slash (/) komutlarıyla çalışır. Discord'da <b>/</b> yazdığında komutlar kendiliğinden listelenir, ezberlemen gerekmez.</p>
+  <div class="cmds" id="cmds"></div>
+  <div class="card" style="margin-top:22px;max-width:520px">
+    <h3>Üye istatistik kartı örneği</h3>
+    <p>Sunucuya katıldığı günden beri sesli kanallarda geçirilen süre ve atılan mesaj sayısı otomatik tutulur.</p>
+    <div class="stat"><div><b>42 sa 15 dk</b><small>Ses süresi</small></div><div><b>3.280</b><small>Mesaj</small></div></div>
+  </div>
+</div></section>
+
+<section id="fiyatlar"><div class="wrap">
+  <h2>Sunucu başına aylık plan</h2>
+  <p class="lead">Başlamak için Basic yeterli. Sunucun büyüdükçe Pro veya Premium'a geçebilirsin. İstediğin zaman değiştirir ya da iptal edersin.</p>
+  <div class="grid plans" id="plans"></div>
+</div></section>
+
+<section class="alt-bg"><div class="wrap">
+  <h2>XaIW gelişmeye devam ediyor</h2>
+  <p class="lead">Bot sürekli geliştirilir. Yeni özellikler eklendikçe tüm planlar bundan yararlanır.</p>
+  <ul class="road" id="road"></ul>
+</div></section>
+
+<section id="sss"><div class="wrap">
+  <h2>Sık sorulanlar</h2>
+  <div id="faq"></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Sunucunu bugün güçlendir</h2>
+  <p>Birkaç tıkla XaIW'i ekle, müziği aç, yeni gelenleri karşıla.</p>
+  <a class="btn" data-invite href="#">XaIW'i ekle</a>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yil"></span> XaIW. Discord ile bağlantılı değildir.</span>
+  <span><a href="gizlilik.html">Gizlilik Politikası</a><a href="sartlar.html">Hizmet Şartları</a><a data-support href="#">Destek</a></span>
+</div></footer>
+
+<script>
+/* ===== SADECE BURAYI DÜZENLE ===== */
+const CONFIG = {
+  clientId: "BURAYA_DISCORD_CLIENT_ID",
+  permissions: "8",
+  supportInvite: "https://discord.gg/XXXXXXX",
+  panelUrl: "https://panel.alanadiniz.com",
+  why: [
+    {i:"🎵",t:"Müzik ve yönetim tek botta",d:"Ayrı ayrı botlar eklemek, her birine yetki vermek ve hepsini ayarlamak yerine tek bot yeter. Üye listen sade kalır, yetki karmaşası olmaz."},
+    {i:"🧩",t:"Her şey web panelinden",d:"Hoş geldin mesajını, kanalları, rolleri ve diğer ayarları komut yazmadan panelden değiştirirsin. Yeni moderatörler bile kolayca öğrenir."},
+    {i:"📊",t:"Sunucunu rakamlarla tanı",d:"Kimin ne kadar ses kanalında vakit geçirdiğini ve kaç mesaj attığını görürsün. Aktif üyeleri fark etmek, topluluğu büyütmek için çok işine yarar."},
+    {i:"🛡️",t:"Giriş ve çıkışlar kayıt altında",d:"Sunucuya kim ne zaman girdi, kim ne zaman ayrıldı, hepsi kayıt tutulur. Bir sorun olduğunda geriye dönüp bakabilirsin."},
+    {i:"🎮",t:"Üyelerin sıkılmaz",d:"Adam asmaca, taş kağıt makas ve blackjack gibi oyunlar /komutlarla oynanır. Sohbeti canlı tutar, üyelerin sunucuda daha çok vakit geçirmesini sağlar."},
+    {i:"🚀",t:"Sürekli gelişen bir bot",d:"XaIW aktif olarak geliştiriliyor. Yeni oyunlar ve özellikler eklenir, geri bildirimlerini destek sunucusunda doğrudan iletebilirsin."}
+  ],
+  features: [
+    {i:"🎶",t:"Müzik",d:"Ses kanalında şarkı çal, sıra oluştur, duraklat ve atla. Kontroller komutlarla basitçe yönetilir."},
+    {i:"👋",t:"Yeni üyeleri karşılama",d:"Sunucuya gelen herkese özel mesaj ve otomatik rol ver. Mesajı ve kanalı kendine göre ayarla."},
+    {i:"🚪",t:"Giriş ve çıkış takibi",d:"Katılan ve ayrılan üyeleri seçtiğin log kanalına düzenli bir kayıt olarak bırakır."},
+    {i:"🗂️",t:"Kendi kayıt yapısı",d:"Botun kendi log sistemi sunucu olaylarını düzenli tutar, ayrı bir log botuna ihtiyacın kalmaz."},
+    {i:"🎙️",t:"Ses ve mesaj istatistikleri",d:"Üyenin sunucuya katıldığı günden beri sesli kanalda kaç dakika geçirdiğini ve kaç mesaj attığını tutar."},
+    {i:"🕹️",t:"Slash komutlu oyunlar",d:"Adam asmaca, taş kağıt makas, blackjack ve yenileri. Arkadaşlarınla hemen oyna."}
+  ],
+  cmds: [
+    ["/cal","Sesli kanalda şarkı çalar"],["/atla","Sıradaki şarkıya geçer"],["/kuyruk","Çalma sırasını gösterir"],["/ses","Müzik ses seviyesini ayarlar"],
+    ["/istatistik","Üyenin ses ve mesaj kaydını gösterir"],["/adamasmaca","Adam asmaca oyunu başlatır"],["/tkm","Taş kağıt makas oynar"],["/blackjack","Blackjack oyunu başlatır"]
+  ],
+  plans: [
+    {name:"Basic", price:"₺0", note:"ücretsiz", items:["Müzik (temel)","Yeni üye karşılama","Giriş-çıkış kaydı","Oyunlar","Topluluk desteği"]},
+    {name:"Pro", price:"₺99", note:"/ ay", popular:true, items:["Basic'teki her şey","Ses ve mesaj istatistikleri","Gelişmiş log kanalları","Gelişmiş müzik kontrolleri","Öncelikli destek"]},
+    {name:"Premium", price:"₺199", note:"/ ay", items:["Pro'daki her şey","Tüm yeni özelliklere erişim","Erken erişim","Özel destek"]}
+  ],
+  road: [
+    ["Yeni oyunlar","Mevcut oyunlara yenileri eklenecek."],["Daha fazla panel ayarı","Panelden değiştirilebilen seçenekler artacak."],["Gelişmiş moderasyon","Otomatik koruma ve daha detaylı araçlar planlanıyor."]
+  ],
+  faq: [
+    {q:"XaIW müzik çalabiliyor mu?",a:"Evet. Bir ses kanalına girip /cal komutunu kullanman yeterli. Sıra oluşturabilir, duraklatabilir, atlayabilir ve ses seviyesini ayarlayabilirsin."},
+    {q:"Botu nasıl eklerim?",a:"“Sunucuna ekle” butonuna tıkla, sunucunu seç ve izinleri onayla. Eklemek için sunucuda “Sunucuyu Yönet” yetkin olmalı."},
+    {q:"Plan sunucuya mı, bana mı bağlı?",a:"Plan sunucu başına geçerlidir. Birden fazla sunucun varsa her biri için ayrı plan seçebilirsin."},
+    {q:"İstatistikler ne zamandan beri tutuluyor?",a:"Bot sunucuya eklendiği andan itibaren ses süresi ve mesaj sayısını üye bazında kaydeder."},
+    {q:"İstediğim zaman iptal edebilir miyim?",a:"Evet. İptal edersen plan, ödediğin dönemin sonuna kadar aktif kalır."},
+    {q:"Verilerim güvende mi?",a:"Yalnızca botun çalışması için gereken veriler saklanır. Ayrıntılar için Gizlilik Politikası'na bak."}
+  ]
+};
+/* ================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mk=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.innerHTML=html;return n};
+const invite=`https://discord.com/oauth2/authorize?client_id=${CONFIG.clientId}&permissions=${CONFIG.permissions}&scope=bot%20applications.commands`;
+document.querySelectorAll("[data-invite]").forEach(e=>e.href=invite);
+document.querySelectorAll("[data-support]").forEach(e=>e.href=CONFIG.supportInvite);
+$("yil").textContent=new Date().getFullYear();
+CONFIG.why.forEach(w=>$("why").append(mk("div","card",`<div class="ico">${w.i}</div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>`)));
+CONFIG.features.forEach(w=>$("features").append(mk("div","card",`<div class="ico">${w.i}</div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>`)));
+CONFIG.cmds.forEach(c=>$("cmds").append(mk("div","",`<code>${esc(c[0])}</code><p>${esc(c[1])}</p>`)));
+CONFIG.road.forEach(r=>$("road").append(mk("li","",`<b>${esc(r[0])}.</b> ${esc(r[1])}`)));
+CONFIG.plans.forEach(p=>$("plans").append(mk("div","card"+(p.popular?" pop":""),
+ `${p.popular?'<span class="badge">En çok tercih edilen</span>':''}<h3>${esc(p.name)}</h3><div class="price">${esc(p.price)} <small>${esc(p.note)}</small></div>
+ <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><a class="btn${p.popular?'':' alt'}" href="${esc(CONFIG.panelUrl)}">${esc(p.name)} planını seç</a>`)));
+CONFIG.faq.forEach(f=>$("faq").append(mk("details","",`<summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>`)));
+$("tema").onclick=()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
+</script>
+</body>
+</html>
