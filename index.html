@@ -112,6 +112,18 @@ footer a{margin-left:16px}
 @media(max-width:800px){body{font-size:16px;padding-bottom:84px}.top .wrap{height:56px}section{padding:42px 0}.hero .wrap{padding-top:30px;padding-bottom:40px}.cta .btn{flex:1 1 100%;text-align:center}.btn{padding:14px 22px}.contact{grid-template-columns:1fr;padding:22px}.float{display:none}
 .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg3);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 .mbar .btn{padding:12px 6px;text-align:center;font-size:15px}.mbar .ic{display:none}.panel{font-size:14px}.grid,.cmds{grid-template-columns:1fr}}
+.more{display:block;text-align:center;margin-top:12px;color:var(--blurple);font-weight:600;text-decoration:none}.cmp th a{color:inherit;text-decoration:none}.cmp th a:hover{color:var(--blurple)}
+.cmpw{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cmp{width:100%;border-collapse:collapse;min-width:520px;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600;color:var(--ink);min-width:150px}
+.cmp thead th{background:var(--bg2);color:var(--ink);font:800 17px "Bricolage Grotesque",sans-serif}
+.cmp thead th:first-child{background:var(--bg2)}
+.cmp .pro{background:rgba(88,101,242,.09)}
+.cmp tr:last-child td{border-bottom:0}
+.yes{color:var(--green);font-weight:800}.no{color:var(--mute)}
+.soon{display:inline-block;background:var(--yellow);color:#2e3338;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
+@media(max-width:800px){.cmp{font-size:14px;min-width:470px}.cmp th,.cmp td{padding:10px 7px}.cmp th:first-child,.cmp td:first-child{min-width:128px}}
 </style>
 </head>
 <body>
@@ -143,6 +155,10 @@ footer a{margin-left:16px}
   <p class="lead">Başlamak için Basic yeterli. Sunucun büyüdükçe Pro veya Premium'a geçebilirsin. İstediğin zaman değiştirir ya da iptal edersin.</p>
   <div class="grid plans" id="plans"></div>
   <p class="lead" id="paynote" style="margin:20px 0 0"></p>
+  <h3 class="cmdh">Planları karşılaştır</h3>
+  <p class="cmdn">Hangi planda ne var, tek bakışta. Tabloyu telefonda yana kaydırabilirsin.</p>
+  <div class="cmpw"><table class="cmp" id="cmp"></table></div>
+  <p class="cmdn" style="margin-top:12px"><span class="soon" style="margin:0 6px 0 0">Yakında</span>işaretli özellikler geliştirme aşamasında. Ücretli plandaki sunucular hazır olunca bunlara ek ücret ödemeden erişir.</p>
 </div></section>
 <section id="iletisim" class="alt-bg"><div class="wrap"><div class="contact">
   <div><h2>Aklına takılan mı var? Direkt bana yaz</h2>
@@ -272,9 +288,25 @@ const CONFIG = {
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik (temel)","Yeni üye karşılama","Giriş-çıkış kaydı","Oyunlar","Topluluk desteği"]},
-    {name:"Pro", price:"₺99", note:"/ ay", popular:true, items:["Basic'teki her şey","Ses ve mesaj istatistikleri","Gelişmiş log kanalları","Öncelikli destek"]},
-    {name:"Premium", price:"₺199", note:"/ ay", items:["Pro'daki her şey","Tüm yeni özelliklere erişim","Erken erişim","Özel destek"]}
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 25 şarkılık kuyruk","Tüm oyunlar ve eğlence komutları","Hazır hoş geldin mesajı","7 günlük giriş-çıkış kaydı","Topluluk desteği"]},
+    {name:"Pro", buyUrl:"", price:"₺99", note:"/ ay", popular:true, items:["Basic'teki her şey","100 şarkılık kuyruk","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Premium", buyUrl:"", price:"₺199", note:"/ ay", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık istatistik raporu (yakında)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
+  ],
+  compare: [
+    ["Müzik (.play, .skip, .queue, .loop, .rastgele)",true,true,true],
+    ["YouTube ve Spotify linkleri",true,true,true],
+    ["Müzik kuyruğu","25 şarkı","100 şarkı","Sınırsız"],
+    ["Şarkıyı kaydet ve devam et (.stop / .gel)",false,true,true],
+    ["Oyunlar (Blackjack, Adam Asmaca, TKM, Dört Bağla, Gemi Batırma, XOX)",true,true,true],
+    ["Eğlence komutları (tokat, aşk ve kedi ölçer, zar)",true,true,true],
+    ["Adam asmaca sıralaması",false,true,true],
+    ["Hoş geldin mesajı","Hazır mesaj","Özel + rol","Özel + rol"],
+    ["Giriş-çıkış kaydı","7 gün","30 gün","90 gün"],
+    ["Ses ve mesaj istatistiği (kişisel)",true,true,true],
+    ["Sunucu istatistik sıralaması",false,true,true,1],
+    ["Haftalık ve aylık rapor",false,false,true,1],
+    ["Destek","Topluluk","Öncelikli","Özel kanal"],
+    ["Yeni özelliklere erken erişim",false,false,true]
   ],
   road: [
     ["Yeni oyunlar","Mevcut oyunlara yenileri eklenecek."],["Daha fazla panel ayarı","Panelden değiştirilebilen seçenekler artacak."],["Gelişmiş moderasyon","Otomatik koruma ve daha detaylı araçlar planlanıyor."]
@@ -305,7 +337,11 @@ CONFIG.cmds.forEach(g=>{$("cmdgroups").append(mk("h3","cmdh",esc(g.title)),mk("p
 CONFIG.road.forEach(r=>$("road").append(mk("li","",`<b>${esc(r[0])}.</b> ${esc(r[1])}`)));
 CONFIG.plans.forEach(p=>$("plans").append(mk("div","card"+(p.popular?" pop":""),
  `${p.popular?'<span class="badge">En çok tercih edilen</span>':''}<h3>${esc(p.name)}</h3><div class="price">${esc(p.price)} <small>${esc(p.note)}</small></div>
- <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><a class="btn${p.popular?'':' alt'}" href="${esc(p.free?invite:CONFIG.panelLive?CONFIG.panelUrl:CONFIG.supportInvite)}"${p.free||CONFIG.panelLive?'':' target="_blank" rel="noopener"'}>${esc(p.free?"Ücretsiz ekle":CONFIG.panelLive?p.name+" planını seç":"Discord'dan satın al")}</a>`)));
+ <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><a class="btn${p.popular?'':' alt'}" href="${esc(p.free?invite:p.buyUrl||(CONFIG.panelLive?CONFIG.panelUrl:CONFIG.supportInvite))}"${p.free||(!p.buyUrl&&CONFIG.panelLive)?'':' target="_blank" rel="noopener"'}>${esc(p.free?"Ücretsiz ekle":p.buyUrl?"Satın al":CONFIG.panelLive?p.name+" planını seç":"Discord'dan satın al")}</a><a class="more" href="${p.name.toLowerCase()}.html">Detayları gör</a>`)));
+(()=>{const t=$("cmp"),n=CONFIG.plans.map(p=>p.name);
+const cell=(v,c)=>`<td class="${c}">${v===true?'<span class="yes" aria-label="var">✓</span>':v===false?'<span class="no" aria-label="yok">—</span>':esc(v)}</td>`;
+t.innerHTML=`<thead><tr><th>Özellik</th>${n.map((x,i)=>`<th class="${i==1?"pro":""}"><a href="${x.toLowerCase()}.html">${esc(x)}</a></th>`).join("")}</tr></thead><tbody>`+
+CONFIG.compare.map(r=>`<tr><td>${esc(r[0])}${r[4]?'<span class="soon">Yakında</span>':''}</td>${cell(r[1],"")}${cell(r[2],"pro")}${cell(r[3],"")}</tr>`).join("")+"</tbody>"})();
 CONFIG.faq.forEach(f=>$("faq").append(mk("details","",`<summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>`)));
 $("tema").onclick=()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
 </script>
