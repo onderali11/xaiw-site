@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="logo.png">
+<title>XaIW – Müzik, moderasyon ve oyun botu</title>
+<meta name="description" content="XaIW: Discord sunucun için müzik çalan, giriş-çıkışları kaydeden, yeni üyeleri karşılayan, ses ve mesaj istatistiği tutan, oyunlar oynatan bot.">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blurple:#5865f2;--blurple-d:#4752c4;--green:#23a559;--yellow:#fee75c;--pink:#eb459e;--red:#da373c;
+--bg:#fff;--bg2:#f2f3f5;--bg3:#e3e5e8;--ink:#060607;--text:#2e3338;--mute:#5c5e66;--line:#d7d9dd;--r:12px}
+html[data-theme=dark]{--bg:#313338;--bg2:#2b2d31;--bg3:#1e1f22;--ink:#fff;--text:#dbdee1;--mute:#b5bac1;--line:#3f4147}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Figtree,system-ui,sans-serif;transition:background .2s,color .2s}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;color:var(--ink);line-height:1.12;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blurple);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg3);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--blurple);display:grid;place-items:center;color:#fff;font:800 15px "Bricolage Grotesque";font-style:normal}
+nav{display:flex;gap:20px;align-items:center;font-weight:500}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--blurple);color:#fff!important;padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Figtree,sans-serif;transition:background .15s}
+.btn:hover{background:var(--blurple-d)}
+.btn.alt{background:var(--bg2);color:var(--ink)!important;border:1px solid var(--line)}
+.btn.alt:hover{background:var(--bg3)}
+nav .btn{padding:8px 18px}
+#tema{background:var(--bg2);border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
+.hero{background:var(--blurple);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:70px;padding-bottom:80px}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,62px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:#eef0ff;max-width:48ch;margin:18px 0 28px;font-size:18px}
+.hero .btn{background:#fff;color:var(--blurple-d)!important}.hero .btn:hover{background:#eef0ff}
+.hero .btn.alt{background:rgba(255,255,255,.16);color:#fff!important;border:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--bg);color:var(--text);border-radius:var(--r);padding:18px;font-size:15px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.msg{display:flex;gap:12px;margin:12px 0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--bg3)}
+.av.b{background:var(--blurple);display:grid;place-items:center;color:#fff;font-weight:800}
+.msg b{color:var(--ink)}
+.tag{background:var(--blurple);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.cmd{background:var(--bg2);border-radius:6px;padding:1px 7px;color:var(--blurple);font-weight:600}
+.embed{border-left:4px solid var(--blurple);background:var(--bg2);border-radius:6px;padding:12px 14px;margin-top:6px}
+.embed small{color:var(--mute)}
+.bar{height:6px;background:var(--bg3);border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.bar span{display:block;height:100%;width:38%;background:var(--blurple);border-radius:9px}
+.bars{display:flex;gap:3px;align-items:end;height:22px;margin-top:8px}
+.bars i{width:4px;background:var(--green);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.1s}.bars i:nth-child(5){animation-delay:.3s}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+section{padding:68px 0}
+.alt-bg{background:var(--bg2)}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 34px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.alt-bg .card{background:var(--bg)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0 0 10px;color:var(--text);font-size:16px}
+.card p:last-child{margin:0}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:var(--blurple);color:#fff}
+.music{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.music ul{padding-left:20px;margin:14px 0 0}.music li{margin:6px 0}
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cmds div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cmds code{color:var(--blurple);font-weight:700;font-size:16px}
+.cmds p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.cmdh{font-size:22px;margin:34px 0 4px}.cmdn{color:var(--mute);margin:0 0 14px;font-size:15.5px}.al{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.stat{display:flex;gap:10px;margin-top:8px}.stat div{flex:1;background:var(--bg3);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:20px}.stat small{color:var(--mute)}
+.plans .card{display:flex;flex-direction:column}
+.plans .pop{border:2px solid var(--blurple);background:var(--bg)}
+.price{font:800 38px "Bricolage Grotesque",sans-serif;color:var(--ink);margin:8px 0}.price small{font:500 15px Figtree;color:var(--mute)}
+.plans ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plans li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.plans li::before{content:"✓ ";color:var(--green);font-weight:800}
+.badge{align-self:flex-start;background:var(--yellow);color:#2e3338;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.road{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.road li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.road b{color:var(--ink)}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin:10px 0 0}
+.final{background:var(--blurple);text-align:center;color:#fff}
+.final h2{color:#fff}.final p{color:#eef0ff;margin:0 auto 26px;max-width:52ch}
+.final .btn{background:#fff;color:var(--blurple-d)!important}
+footer{background:var(--bg3);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:16px}
+@media(max-width:800px){.hero .wrap,.music{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars i{animation:none;height:14px}}
+.logo i{position:relative;overflow:hidden}.logo i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ic{width:22px;height:22px;margin-right:8px;vertical-align:-5px}
+.chip{margin:16px 0 0;font-weight:600;color:#fff;opacity:.95}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background:var(--bg);border:2px solid var(--blurple);border-radius:16px;padding:30px}
+.contact h2{margin-bottom:8px}.contact .lead{margin-bottom:18px}
+.btn.big{font-size:18px;padding:16px 30px}
+.soc{display:grid;gap:12px}
+.soc a{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600;min-height:52px}
+.soc a:hover{border-color:var(--blurple)}.soc small{display:block;color:var(--mute);font-weight:400}
+.float{position:fixed;right:20px;bottom:20px;z-index:6;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.mbar{display:none}
+@media(max-width:800px){body{font-size:16px;padding-bottom:84px}.top .wrap{height:56px}section{padding:42px 0}.hero .wrap{padding-top:30px;padding-bottom:40px}.cta .btn{flex:1 1 100%;text-align:center}.btn{padding:14px 22px}.contact{grid-template-columns:1fr;padding:22px}.float{display:none}
+.mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg3);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.mbar .btn{padding:12px 6px;text-align:center;font-size:15px}.mbar .ic{display:none}.panel{font-size:14px}.grid,.cmds{grid-template-columns:1fr}}
+.more{display:block;text-align:center;margin-top:12px;color:var(--blurple);font-weight:600;text-decoration:none}.cmp th a{color:inherit;text-decoration:none}.cmp th a:hover{color:var(--blurple)}
+.cmpw{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cmp{width:100%;border-collapse:collapse;min-width:520px;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600;color:var(--ink);min-width:150px}
+.cmp thead th{background:var(--bg2);color:var(--ink);font:800 17px "Bricolage Grotesque",sans-serif}
+.cmp thead th:first-child{background:var(--bg2)}
+.cmp .pro{background:rgba(88,101,242,.09)}
+.cmp tr:last-child td{border-bottom:0}
+.yes{color:var(--green);font-weight:800}.no{color:var(--mute)}
+.soon{display:inline-block;background:var(--yellow);color:#2e3338;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
+@media(max-width:800px){.cmp{font-size:14px;min-width:470px}.cmp th,.cmp td{padding:10px 7px}.cmp th:first-child,.cmp td:first-child{min-width:128px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="#"><i>X<img src="logo.png" alt="" onerror="this.remove()"></i>XaIW</a>
+  <nav>
+    <a href="#fiyatlar"><b>Fiyatlar</b></a><a href="#iletisim">İletişim</a><a href="#muzik">Müzik</a><a href="#komutlar">Komutlar</a><a href="#sss">SSS</a>
+    <button id="tema" aria-label="Temayı değiştir" title="Açık / koyu tema">◐</button>
+    <a class="btn" data-invite href="#">Sunucuna ekle</a>
+  </nav>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Müzik, moderasyon ve oyun. Hepsi tek botta.</h1>
+    <p>XaIW sunucunda müzik çalar, girişleri ve çıkışları kaydeder, yeni gelenleri karşılar, kimin ne kadar konuştuğunu tutar ve üyelerine oynayabilecekleri oyunlar sunar. Ayarlar web panelinden, kurulum bir dakika.</p>
+    <div class="cta"><a class="btn" data-invite href="#">Sunucuna ekle</a><a class="btn alt" href="#fiyatlar">Fiyatları gör</a><a class="btn alt" data-support href="#">Soru sor</a></div>
+    <p class="chip" id="chip"></p>
+  </div>
+  <div class="panel" aria-hidden="true">
+    <div class="msg"><div class="av"></div><div><b>Elif</b> <small>bugün 21:04</small><br><span class="cmd">.play</span> gece yolculuğu</div></div>
+    <div class="msg"><div class="av b">X</div><div><b>XaIW</b><span class="tag">BOT</span><div class="embed"><b>Şimdi çalıyor</b><br>Gece Yolculuğu<div class="bar"><span></span></div><small>1:24 / 3:41 • Sıra: 3 şarkı</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+    <div class="msg"><div class="av"></div><div><b>Can</b><br>Bir tur blackjack oynayalım mı? <span class="cmd">/blackjack</span></div></div>
+  </div>
+</div></div>
+
+<section id="fiyatlar"><div class="wrap">
+  <h2>Sunucu başına aylık plan</h2>
+  <p class="lead">Başlamak için Basic yeterli. Sunucun büyüdükçe Pro veya Premium'a geçebilirsin. İstediğin zaman değiştirir ya da iptal edersin.</p>
+  <div class="grid plans" id="plans"></div>
+  <p class="lead" id="paynote" style="margin:20px 0 0"></p>
+  <h3 class="cmdh">Planları karşılaştır</h3>
+  <p class="cmdn">Hangi planda ne var, tek bakışta. Tabloyu telefonda yana kaydırabilirsin.</p>
+  <div class="cmpw"><table class="cmp" id="cmp"></table></div>
+  <p class="cmdn" style="margin-top:12px"><span class="soon" style="margin:0 6px 0 0">Yakında</span>işaretli özellikler geliştirme aşamasında. Ücretli plandaki sunucular hazır olunca bunlara ek ücret ödemeden erişir.</p>
+</div></section>
+<section id="iletisim" class="alt-bg"><div class="wrap"><div class="contact">
+  <div><h2>Aklına takılan mı var? Direkt bana yaz</h2>
+  <p class="lead">Botu denemeden önce soru sormak, özellik önermek ya da plan hakkında konuşmak istersen Discord sunucuma katıl. Ben, Ali, buradayım ve genelde aynı gün yanıt veririm.</p>
+  <a class="btn big" data-support href="#">Discord sunucuma katıl</a></div>
+  <div class="soc"><a data-insta href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram<small>@onderali11</small></span></a><a data-yt href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg><span>YouTube<small>Ali Önder</small></span></a></div>
+</div></div></section>
+<section id="neden"><div class="wrap">
+  <h2>Neden XaIW'i seçmelisin?</h2>
+  <p class="lead">Bir sunucuda genelde müzik için bir bot, moderasyon için başka bir bot, istatistik için üçüncü bir bot kullanılır. Bu hem kalabalık hem karışıktır. XaIW bu işlerin hepsini tek yerde toplar.</p>
+  <div class="grid" id="why"></div>
+</div></section>
+
+<section id="muzik" class="alt-bg"><div class="wrap music">
+  <div>
+    <h2>Sesli kanalında müzik çal</h2>
+    <p>XaIW'in en sevilen yanı müziği. Bir ses kanalına girip <span class="cmd">.play</span> yazman yeterli. Şarkı adını yazabilir ya da YouTube veya Spotify linkini yapıştırabilirsin. Bot kanala katılır, şarkıyı çalar ve sıraya ekleyerek devam eder. Arkadaşlarınla sohbet ederken fonda müzik açmak ya da sunucunda bir dinleme gecesi yapmak için ideal.</p>
+    <ul>
+      <li>Şarkı adı, <b>YouTube</b> linki ya da <b>Spotify</b> linki (şarkı veya playlist) ile çal</li>
+      <li>Kısa komutlar: <span class="cmd">.p</span> çalar, <span class="cmd">.s</span> atlar, <span class="cmd">.q</span> sırayı gösterir</li>
+      <li><span class="cmd">.s 10</span> yazarak tek seferde 10 şarkı atla</li>
+      <li><span class="cmd">.stop</span> müziği durdurur ve şarkıyı kaydeder, <span class="cmd">.gel</span> ile kaldığın yerden devam edersin</li>
+      <li><span class="cmd">.loop</span> ile tekrar modunu aç ya da kapat</li>
+      <li>Ne dinleyeceğini bilmiyorsan <span class="cmd">.rastgele</span> ile rastgele bir video bulup çaldır</li>
+    </ul>
+  </div>
+  <div class="panel" aria-hidden="true">
+    <div class="embed"><b>Şimdi çalıyor</b><br>Gece Yolculuğu<div class="bar"><span></span></div><small>1:24 / 3:41</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="embed" style="border-color:var(--green)"><b>Sıradakiler</b><br><small>1. Yaz Akşamı<br>2. Sahil Yolu<br>3. Eski Plak</small></div>
+    <small style="color:var(--mute)">Örnek görünüm</small>
+  </div>
+</div></section>
+
+<section id="ozellikler"><div class="wrap">
+  <h2>Her şey bir arada</h2>
+  <p class="lead">Müziğin yanında sunucunu düzenli tutan, topluluğu canlı tutan araçlar da hazır.</p>
+  <div class="grid" id="features"></div>
+</div></section>
+
+<section class="alt-bg" id="komutlar"><div class="wrap">
+  <h2>Komutlar hep elinin altında</h2>
+  <p class="lead">Müzik komutları başında nokta (<b>.</b>) ile yazılır ve kısa yolları vardır. Eğlence ve oyun komutları slash (<b>/</b>) ile çalışır. Discord'da <b>/</b> yazdığında komutlar kendiliğinden listelenir, ezberlemen gerekmez.</p>
+  <div id="cmdgroups"></div>
+  <div class="card" style="margin-top:22px;max-width:520px">
+    <h3>Üye istatistik kartı örneği</h3>
+    <p>Sunucuya katıldığı günden beri sesli kanallarda geçirilen süre ve atılan mesaj sayısı otomatik tutulur.</p>
+    <div class="stat"><div><b>42 sa 15 dk</b><small>Ses süresi</small></div><div><b>3.280</b><small>Mesaj</small></div></div>
+  </div>
+</div></section>
+
+
+<section class="alt-bg"><div class="wrap">
+  <h2>XaIW gelişmeye devam ediyor</h2>
+  <p class="lead">Bot sürekli geliştirilir. Yeni özellikler eklendikçe tüm planlar bundan yararlanır.</p>
+  <ul class="road" id="road"></ul>
+</div></section>
+
+<section id="sss"><div class="wrap">
+  <h2>Sık sorulanlar</h2>
+  <div id="faq"></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Sunucunu bugün güçlendir</h2>
+  <p>Birkaç tıkla XaIW'i ekle, müziği aç, yeni gelenleri karşıla.</p>
+  <a class="btn" data-invite href="#">XaIW'i ekle</a>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yil"></span> XaIW. Discord ile bağlantılı değildir.</span>
+  <span><a href="gizlilik.html">Gizlilik Politikası</a><a href="sartlar.html">Hizmet Şartları</a><a data-support href="#">Destek</a><a data-insta href="#">Instagram</a><a data-yt href="#">YouTube</a></span>
+</div></footer>
+
+<a class="btn float" data-support href="#">💬 Soru sor</a>
+<div class="mbar"><a class="btn" data-invite href="#">Ekle</a><a class="btn alt" href="#fiyatlar">Fiyatlar</a><a class="btn alt" data-support href="#">Soru sor</a></div>
+<script>
+/* ===== SADECE BURAYI DÜZENLE ===== */
+const CONFIG = {
+  clientId: "BURAYA_DISCORD_CLIENT_ID",
+  permissions: "8",
+  supportInvite: "https://discord.gg/Z8WGUAqXJt",
+  instagram: "https://instagram.com/onderali11",
+  youtube: "https://www.youtube.com/results?search_query=Ali+%C3%96nder",   // kanal linkin hazır olunca buraya yaz
+  panelLive: false,   // panel ve ödeme hazır olunca true yap
+  panelUrl: "https://panel.alanadiniz.com",
+  why: [
+    {i:"🎵",t:"Müzik ve yönetim tek botta",d:"Ayrı ayrı botlar eklemek, her birine yetki vermek ve hepsini ayarlamak yerine tek bot yeter. Üye listen sade kalır, yetki karmaşası olmaz."},
+    {i:"🧩",t:"Her şey web panelinden",d:"Hoş geldin mesajını, kanalları, rolleri ve diğer ayarları komut yazmadan panelden değiştirirsin. Yeni moderatörler bile kolayca öğrenir."},
+    {i:"📊",t:"Sunucunu rakamlarla tanı",d:"Kimin ne kadar ses kanalında vakit geçirdiğini ve kaç mesaj attığını görürsün. Aktif üyeleri fark etmek, topluluğu büyütmek için çok işine yarar."},
+    {i:"🛡️",t:"Giriş ve çıkışlar kayıt altında",d:"Sunucuya kim ne zaman girdi, kim ne zaman ayrıldı, hepsi kayıt tutulur. Bir sorun olduğunda geriye dönüp bakabilirsin."},
+    {i:"🎮",t:"Üyelerin sıkılmaz",d:"Blackjack, adam asmaca, Dört Bağla, Gemi Batırma, XOX gibi oyunlar /komutlarla oynanır. Sohbeti canlı tutar, üyelerin sunucuda daha çok vakit geçirmesini sağlar."},
+    {i:"🚀",t:"Sürekli gelişen bir bot",d:"XaIW aktif olarak geliştiriliyor. Yeni oyunlar ve özellikler eklenir, geri bildirimlerini destek sunucusunda doğrudan iletebilirsin."}
+  ],
+  features: [
+    {i:"🎶",t:"Müzik",d:"YouTube ve Spotify linkleriyle ya da şarkı adıyla müzik çal. Sıra, atlama, tekrar ve kaldığın yerden devam etme desteği."},
+    {i:"👋",t:"Yeni üyeleri karşılama",d:"Sunucuya gelen herkese özel mesaj ve otomatik rol ver. Mesajı ve kanalı kendine göre ayarla."},
+    {i:"🚪",t:"Giriş ve çıkış takibi",d:"Katılan ve ayrılan üyeleri seçtiğin log kanalına düzenli bir kayıt olarak bırakır."},
+    {i:"🗂️",t:"Kendi kayıt yapısı",d:"Botun kendi log sistemi sunucu olaylarını düzenli tutar, ayrı bir log botuna ihtiyacın kalmaz."},
+    {i:"🎙️",t:"Ses ve mesaj istatistikleri",d:"Üyenin sunucuya katıldığı günden beri sesli kanalda kaç dakika geçirdiğini ve kaç mesaj attığını tutar."},
+    {i:"🕹️",t:"Slash komutlu oyunlar",d:"Blackjack, adam asmaca, taş kağıt makas, Dört Bağla, Gemi Batırma ve XOX. Arkadaşlarınla hemen oyna."},
+    {i:"😄",t:"Eğlence komutları",d:"Tokat at, aşk ve kedi ölç, zar at. Kullanıcıya sağ tıklayıp Uygulamalar menüsünden de kullanabilirsin."}
+  ],
+  cmds: [
+    {title:"Müzik komutları", note:"Başında nokta (.) ile yazılır. Örnek: .play gece yolculuğu", items:[
+      [".play","Kısaltmalar: .p, .pl","Şarkı adı, YouTube linki ya da Spotify linki (şarkı veya playlist) ekler ve çalar"],
+      [".skip","Kısaltmalar: .s, .sk, .gec","Çalan şarkıyı atlar. .s 10 yazarsan 10 şarkı atlar"],
+      [".queue","Kısaltmalar: .q, .sira","Sırayı gösterir"],
+      [".stop","Kısaltma: .st","Müziği durdurur ve botu kanaldan çıkarır. Şarkıyı kaydeder"],
+      [".gel","Kısaltmalar: .g, .cb",".stop ile kaydedilen şarkıyı kaldığı yerden devam ettirir"],
+      [".loop","Kısaltmalar: .l, .tekrar","Tekrar modunu açar ya da kapatır"],
+      [".rastgele","Kısaltmalar: .r, .rnd","Rastgele bir video bulup çalar"]
+    ]},
+    {title:"Eğlence komutları", note:"Slash (/) ile kullanılır. Kullanıcıya sağ tık → Uygulamalar menüsünden de çalışırlar.", items:[
+      ["/tokat","Sağ tık: Tokat At","Birine tokat atar (GIF'li)"],
+      ["/askmetre","Sağ tık: Aşk Ölçer","Birini 10 üzerinden ne kadar sevdiğini ölçer"],
+      ["/kedi","Sağ tık: Kedi Ölçer","Birinin yüzde kaç kedi olduğunu ölçer"],
+      ["/zar","Sağ tık: Zar At","Birinin adına zar atar"]
+    ]},
+    {title:"Oyunlar", note:"Slash (/) ile başlatılır.", items:[
+      ["/blackjack","Sağ tık: Blackjack Oyna","Kurpiyere karşı bahisli blackjack"],
+      ["/adamasmaca","Kanalda herkes katılır","Adam asmaca, kanaldaki herkes harf yazarak katılır"],
+      ["/asmacasiralama","Puan tablosu","Adam asmaca puan sıralaması"],
+      ["/tkm","Rakibi sen seçersin","Taş kağıt makas"],
+      ["/dortbagla","Rakibi sen seçersin","Dört Bağla"],
+      ["/gemibatir","Rakibi sen seçersin","Gemi Batırma"],
+      ["/xox","Rakibi sen seçersin","XOX"]
+    ]}
+  ],
+  plans: [
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 25 şarkılık kuyruk","Tüm oyunlar ve eğlence komutları","Hazır hoş geldin mesajı","7 günlük giriş-çıkış kaydı","Topluluk desteği"]},
+    {name:"Pro", buyUrl:"", price:"₺99", note:"/ ay", popular:true, items:["Basic'teki her şey","100 şarkılık kuyruk","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Premium", buyUrl:"", price:"₺199", note:"/ ay", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık istatistik raporu (yakında)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
+  ],
+  compare: [
+    ["Müzik (.play, .skip, .queue, .loop, .rastgele)",true,true,true],
+    ["YouTube ve Spotify linkleri",true,true,true],
+    ["Müzik kuyruğu","25 şarkı","100 şarkı","Sınırsız"],
+    ["Şarkıyı kaydet ve devam et (.stop / .gel)",false,true,true],
+    ["Oyunlar (Blackjack, Adam Asmaca, TKM, Dört Bağla, Gemi Batırma, XOX)",true,true,true],
+    ["Eğlence komutları (tokat, aşk ve kedi ölçer, zar)",true,true,true],
+    ["Adam asmaca sıralaması",false,true,true],
+    ["Hoş geldin mesajı","Hazır mesaj","Özel + rol","Özel + rol"],
+    ["Giriş-çıkış kaydı","7 gün","30 gün","90 gün"],
+    ["Ses ve mesaj istatistiği (kişisel)",true,true,true],
+    ["Sunucu istatistik sıralaması",false,true,true,1],
+    ["Haftalık ve aylık rapor",false,false,true,1],
+    ["Destek","Topluluk","Öncelikli","Özel kanal"],
+    ["Yeni özelliklere erken erişim",false,false,true]
+  ],
+  road: [
+    ["Yeni oyunlar","Mevcut oyunlara yenileri eklenecek."],["Daha fazla panel ayarı","Panelden değiştirilebilen seçenekler artacak."],["Gelişmiş moderasyon","Otomatik koruma ve daha detaylı araçlar planlanıyor."]
+  ],
+  faq: [
+    {q:"XaIW müzik çalabiliyor mu?",a:"Evet. Bir ses kanalına girip .play komutunu kullanman yeterli. Şarkı adı yazabilir ya da YouTube veya Spotify linki (şarkı ya da playlist) verebilirsin. .skip ile atlayabilir, .queue ile sırayı görebilir, .loop ile tekrar edebilirsin. .stop dediğinde şarkı kaydedilir ve .gel ile kaldığın yerden devam edersin."},
+    {q:"Botu nasıl eklerim?",a:"“Sunucuna ekle” butonuna tıkla, sunucunu seç ve izinleri onayla. Eklemek için sunucuda “Sunucuyu Yönet” yetkin olmalı."},
+    {q:"Plan sunucuya mı, bana mı bağlı?",a:"Plan sunucu başına geçerlidir. Birden fazla sunucun varsa her biri için ayrı plan seçebilirsin."},
+    {q:"İstatistikler ne zamandan beri tutuluyor?",a:"Bot sunucuya eklendiği andan itibaren ses süresi ve mesaj sayısını üye bazında kaydeder."},
+    {q:"İstediğim zaman iptal edebilir miyim?",a:"Evet. İptal edersen plan, ödediğin dönemin sonuna kadar aktif kalır."},
+    {q:"Verilerim güvende mi?",a:"Yalnızca botun çalışması için gereken veriler saklanır. Ayrıntılar için Gizlilik Politikası'na bak."}
+  ]
+};
+/* ================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mk=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.innerHTML=html;return n};
+const invite=CONFIG.clientId.startsWith("BURAYA")?CONFIG.supportInvite:`https://discord.com/oauth2/authorize?client_id=${CONFIG.clientId}&permissions=${CONFIG.permissions}&scope=bot%20applications.commands`;
+document.querySelectorAll("[data-invite]").forEach(e=>e.href=invite);
+const ext=(sel,url,ic)=>document.querySelectorAll(sel).forEach(e=>{e.href=url;e.target="_blank";e.rel="noopener";if(ic&&/btn|float/.test(e.className)){const i=new Image();i.src="discord.svg";i.className="ic";i.alt="";i.onerror=()=>i.remove();e.prepend(i)}});
+ext("[data-support]",CONFIG.supportInvite,1);ext("[data-insta]",CONFIG.instagram);ext("[data-yt]",CONFIG.youtube);
+$("chip").textContent=CONFIG.plans.map(p=>p.name+" "+(p.free?"ücretsiz":p.price+" "+p.note)).join("  •  ");
+if(!CONFIG.panelLive)$("paynote").textContent="Web paneli ve online ödeme yakında. Şimdilik Pro veya Premium için Discord sunucumdan yazman yeterli, aynı gün aktif ederim.";
+$("yil").textContent=new Date().getFullYear();
+CONFIG.why.forEach(w=>$("why").append(mk("div","card",`<div class="ico">${w.i}</div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>`)));
+CONFIG.features.forEach(w=>$("features").append(mk("div","card",`<div class="ico">${w.i}</div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>`)));
+CONFIG.cmds.forEach(g=>{$("cmdgroups").append(mk("h3","cmdh",esc(g.title)),mk("p","cmdn",esc(g.note)),(()=>{const d=mk("div","cmds","");g.items.forEach(c=>d.append(mk("div","",`<code>${esc(c[0])}</code><span class="al">${esc(c[1])}</span><p>${esc(c[2])}</p>`)));return d})())});
+CONFIG.road.forEach(r=>$("road").append(mk("li","",`<b>${esc(r[0])}.</b> ${esc(r[1])}`)));
+CONFIG.plans.forEach(p=>$("plans").append(mk("div","card"+(p.popular?" pop":""),
+ `${p.popular?'<span class="badge">En çok tercih edilen</span>':''}<h3>${esc(p.name)}</h3><div class="price">${esc(p.price)} <small>${esc(p.note)}</small></div>
+ <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><a class="btn${p.popular?'':' alt'}" href="${esc(p.free?invite:p.buyUrl||(CONFIG.panelLive?CONFIG.panelUrl:CONFIG.supportInvite))}"${p.free||(!p.buyUrl&&CONFIG.panelLive)?'':' target="_blank" rel="noopener"'}>${esc(p.free?"Ücretsiz ekle":p.buyUrl?"Satın al":CONFIG.panelLive?p.name+" planını seç":"Discord'dan satın al")}</a><a class="more" href="${p.name.toLowerCase()}.html">Detayları gör</a>`)));
+(()=>{const t=$("cmp"),n=CONFIG.plans.map(p=>p.name);
+const cell=(v,c)=>`<td class="${c}">${v===true?'<span class="yes" aria-label="var">✓</span>':v===false?'<span class="no" aria-label="yok">—</span>':esc(v)}</td>`;
+t.innerHTML=`<thead><tr><th>Özellik</th>${n.map((x,i)=>`<th class="${i==1?"pro":""}"><a href="${x.toLowerCase()}.html">${esc(x)}</a></th>`).join("")}</tr></thead><tbody>`+
+CONFIG.compare.map(r=>`<tr><td>${esc(r[0])}${r[4]?'<span class="soon">Yakında</span>':''}</td>${cell(r[1],"")}${cell(r[2],"pro")}${cell(r[3],"")}</tr>`).join("")+"</tbody>"})();
+CONFIG.faq.forEach(f=>$("faq").append(mk("details","",`<summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>`)));
+$("tema").onclick=()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
+</script>
+</body>
+</html>
