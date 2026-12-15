@@ -272,6 +272,14 @@ const CONFIG = {
       [".loop","Kısaltmalar: .l, .tekrar","Tekrar modunu açar ya da kapatır"],
       [".rastgele","Kısaltmalar: .r, .rnd","Rastgele bir video bulup çalar"]
     ]},
+    {title:"Genel ve sunucu komutları", note:"Müzik dışındakiler slash (/) ile kullanılır. /hosgeldin ve /kayit için Sunucuyu Yönet yetkisi gerekir.", items:[
+      ["/yardim","Prefix: .yardim, .help","Tüm komutları ve nasıl kullanılacağını gösterir"],
+      ["/plan","Sunucunun planı","Hangi plandasın, limitlerin neler"],
+      ["/istatistik","Kişisel","Bir üyenin mesaj sayısı ve ses süresi"],
+      ["/siralama","Pro ve Premium","Sunucunun mesaj ve ses sıralaması"],
+      ["/hosgeldin","Yönetici","Yeni üyeleri karşılama mesajı ve otomatik rol"],
+      ["/kayit","Yönetici","Giriş-çıkış kaydı ve geçmişi"]
+    ]},
     {title:"Eğlence komutları", note:"Slash (/) ile kullanılır. Kullanıcıya sağ tık → Uygulamalar menüsünden de çalışırlar.", items:[
       ["/tokat","Sağ tık: Tokat At","Birine tokat atar (GIF'li)"],
       ["/askmetre","Sağ tık: Aşk Ölçer","Birini 10 üzerinden ne kadar sevdiğini ölçer"],
@@ -289,8 +297,8 @@ const CONFIG = {
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 25 şarkılık kuyruk","Tüm oyunlar ve eğlence komutları","Hazır hoş geldin mesajı","7 günlük giriş-çıkış kaydı","Topluluk desteği"]},
-    {name:"Pro", buyUrl:"", price:"₺99", note:"/ ay", popular:true, items:["Basic'teki her şey","100 şarkılık kuyruk","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 25 şarkılık kuyruk","Tüm oyunlar ve eğlence komutları","Hazır hoş geldin mesajı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Günde 1 kez xaiw.net tanıtım mesajı (reklam)"]},
+    {name:"Pro", buyUrl:"", price:"₺99", note:"/ ay", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
     {name:"Premium", buyUrl:"", price:"₺199", note:"/ ay", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık istatistik raporu (yakında)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
@@ -306,6 +314,7 @@ const CONFIG = {
     ["Ses ve mesaj istatistiği (kişisel)",true,true,true],
     ["Sunucu istatistik sıralaması",false,true,true],
     ["Haftalık ve aylık rapor",false,false,true,1],
+    ["Reklam (xaiw.net tanıtım mesajı)","Günde 1 mesaj","Yok","Yok"],
     ["Destek","Topluluk","Öncelikli","Özel kanal"],
     ["Yeni özelliklere erken erişim",false,false,true]
   ],
@@ -318,6 +327,7 @@ const CONFIG = {
   ],
   faq: [
     {q:"XaIW müzik çalabiliyor mu?",a:"Evet. Bir ses kanalına girip .play komutunu kullanman yeterli. Şarkı adı yazabilir ya da YouTube veya Spotify linki (şarkı ya da playlist) verebilirsin. .skip ile atlayabilir, .queue ile sırayı görebilir, .loop ile tekrar edebilirsin. .stop dediğinde şarkı kaydedilir ve .gel ile kaldığın yerden devam edersin."},
+    {q:"Basic planda reklam var mı?",a:"Evet. Basic planda bot, sunucuda günde en fazla bir kez xaiw.net tanıtım mesajı gönderir. Pro ve Premium planlarda hiç reklam gösterilmez. Plan sunucu başınadır, yani yalnızca Pro'ya geçirdiğin sunucuda reklam kalkar."},
     {q:"Botu nasıl eklerim?",a:"“Sunucuna ekle” butonuna tıkla, sunucunu seç ve izinleri onayla. Eklemek için sunucuda “Sunucuyu Yönet” yetkin olmalı."},
     {q:"Plan sunucuya mı, bana mı bağlı?",a:"Plan sunucu başına geçerlidir. Birden fazla sunucun varsa her biri için ayrı plan seçebilirsin."},
     {q:"İstediğim zaman iptal edebilir miyim?",a:"Evet. İptal edersen plan, ödediğin dönemin sonuna kadar aktif kalır."},
