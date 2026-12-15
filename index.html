@@ -182,7 +182,7 @@ footer a{margin-left:16px}
       <li><span class="cmd">.s 10</span> yazarak tek seferde 10 şarkı atla</li>
       <li><span class="cmd">.stop</span> müziği durdurur ve şarkıyı kaydeder, <span class="cmd">.gel</span> ile kaldığın yerden devam edersin</li>
       <li><span class="cmd">.loop</span> ile tekrar modunu aç ya da kapat</li>
-      <li>Ne dinleyeceğini bilmiyorsan <span class="cmd">.rastgele</span> ile rastgele bir video bulup çaldır</li>
+      <li>Ne dinleyeceğini bilmiyorsan <span class="cmd">.rastgele</span> ile rastgele bir şarkı çaldır</li>
     </ul>
   </div>
   <div class="panel" aria-hidden="true">
@@ -270,10 +270,11 @@ const CONFIG = {
       [".stop","Kısaltma: .st","Müziği durdurur ve botu kanaldan çıkarır. Şarkıyı kaydeder"],
       [".gel","Kısaltmalar: .g, .cb",".stop ile kaydedilen şarkıyı kaldığı yerden devam ettirir"],
       [".loop","Kısaltmalar: .l, .tekrar","Tekrar modunu açar ya da kapatır"],
-      [".rastgele","Kısaltmalar: .r, .rnd","Rastgele bir video bulup çalar"]
+      [".rastgele","Kısaltmalar: .r, .rnd","Sesli kanalda rastgele bir şarkı çalar"],
+      [".rastgelevideo","Kısaltmalar: .rv, .video","Sohbete rastgele komik bir video linki atar"]
     ]},
     {title:"Genel ve sunucu komutları", note:"Müzik dışındakiler slash (/) ile kullanılır. /hosgeldin ve /kayit için Sunucuyu Yönet yetkisi gerekir.", items:[
-      ["/yardim","Prefix: .yardim, .help","Tüm komutları ve nasıl kullanılacağını gösterir"],
+      ["/komutlar","Prefix: .komutlar, .yardim, .help","Tüm komutları ve nasıl kullanılacağını gösterir"],
       ["/plan","Sunucunun planı","Hangi plandasın, limitlerin neler"],
       ["/istatistik","Kişisel","Bir üyenin mesaj sayısı ve ses süresi"],
       ["/siralama","Pro ve Premium","Sunucunun mesaj ve ses sıralaması"],
