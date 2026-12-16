@@ -62,7 +62,7 @@ nav .btn{padding:9px 18px;min-height:42px;font-size:15px}
 @media(min-width:900px){nav a.l{display:inline-block}}
 
 /* kahraman alan */
-.field{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.field{background:var(--blue);color:#fff;position:relative;overflow:hidden;overflow:clip}
 .field h1,.field h2,.field h3{color:#fff}
 .hero{padding:44px 0 84px;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),0 100%)}
 @media(min-width:900px){.hero{padding:76px 0 120px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),0 100%)}}
@@ -86,8 +86,8 @@ nav .btn{padding:9px 18px;min-height:42px;font-size:15px}
 .win .bar1{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#2b2d31;border-bottom:1px solid #1e1f22;color:#b5bac1;font-weight:700}
 .win .bar1 b{color:#f2f3f5}
 .win .bar1 em{margin-left:auto;font:400 12px var(--body);color:#80848e;font-style:normal}
-.msgs{height:316px;padding:14px 16px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
-@media(min-width:520px){.msgs{height:340px}}
+.msgs{height:360px;padding:14px 16px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:#4e5058 transparent}
+@media(min-width:520px){.msgs{height:400px}}
 .m{display:flex;gap:12px;animation:pop .28s ease-out both}
 .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--body);color:#fff}
 .av.u1{background:#eb459e}.av.u2{background:#23a559}.av.bt{background:var(--blue);font-family:var(--disp);font-weight:900}
@@ -100,7 +100,7 @@ nav .btn{padding:9px 18px;min-height:42px;font-size:15px}
 .emb p{margin:0;font-size:14px;color:#c4c9ce}
 .emb small{color:#949ba4;font-size:12.5px}
 .prog{height:5px;border-radius:9px;background:#4e5058;margin:9px 0 5px;overflow:hidden}
-.prog i{display:block;height:100%;width:38%;background:var(--sun);border-radius:9px;animation:grow 1.6s ease-out both}
+.prog i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px;transition:width 1s linear}
 .eq{display:flex;gap:3px;align-items:flex-end;height:20px;margin-top:6px}
 .eq i{width:4px;background:var(--sun);border-radius:2px;animation:eq 1s ease-in-out infinite}
 .eq i:nth-child(1){height:40%}.eq i:nth-child(2){height:90%;animation-delay:-.3s}.eq i:nth-child(3){height:60%;animation-delay:-.6s}.eq i:nth-child(4){height:100%;animation-delay:-.15s}.eq i:nth-child(5){height:50%;animation-delay:-.45s}
@@ -109,10 +109,30 @@ nav .btn{padding:9px 18px;min-height:42px;font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.two b{display:block;font:700 18px var(--disp);color:#fff;letter-spacing:-.02em}
 .lg{margin:6px 0 0;font-size:13.5px;color:#dbdee1}.lg b{color:#fff}
 .typing{display:flex;gap:4px;padding:10px 2px}.typing i{width:7px;height:7px;border-radius:50%;background:#949ba4;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
-.inp{margin:0 14px 14px;background:#383a40;border-radius:10px;padding:12px 14px;color:#dbdee1;min-height:46px;font-size:15px;display:flex;align-items:center}
-.inp #typed:empty::before{content:"Bir mesaj yaz";color:#80848e}
-.inp .car{width:2px;height:18px;background:#dbdee1;margin-left:1px;animation:blink 1s steps(1) infinite}
 .demo .note{margin:10px 2px 0;font-size:13px;color:#cfccff}
+
+.inp{display:flex;gap:8px;margin:0 14px 14px;background:#383a40;border-radius:12px;padding:4px 4px 4px 14px;align-items:center}
+.inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:#f2f3f5;font:400 16px var(--body);padding:10px 0}
+.inp input::placeholder{color:#80848e}
+.inp:focus-within{box-shadow:0 0 0 2px var(--sun)}
+.inp button{flex:none;width:42px;height:42px;border:0;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+.inp button:hover{background:var(--blue-d)}
+.msgs .m.sys{color:#949ba4;font-size:13.5px}
+.gb{background:#4e5058;color:#fff;border:0;border-radius:7px;padding:7px 14px;font:600 14px var(--body);cursor:pointer;min-height:36px}
+.gb:hover:not(:disabled){background:#6d6f78}.gb.go{background:#248046}.gb.go:hover:not(:disabled){background:#1a6334}.gb.dg{background:#da373c}
+.gb:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.board{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin-top:10px}
+.board .gb{width:56px;height:56px;padding:0;font:900 22px var(--disp);display:grid;place-items:center}
+.board .gb.x{color:#ffd83d}.board .gb.o{color:#7bb0ff}
+.kb{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.kb .gb{width:34px;height:34px;padding:0;font-size:14px;display:grid;place-items:center}
+.kb .gb.hit{background:#248046}.kb .gb.miss{background:#6d2327}
+.word{font:700 24px var(--mono);letter-spacing:.18em;color:#fff;margin:6px 0 2px}
+.gal{font:13px/1.2 var(--mono);color:#c4c9ce;margin:6px 0 0;white-space:pre}
+.emb.wide{max-width:min(100%,380px)}
+.tm{font-variant-numeric:tabular-nums}
+.help{margin:0;font-size:14px;line-height:1.8;color:#dbdee1}.help b{color:#fff}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes grow{from{width:0}}
 @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
@@ -257,6 +277,7 @@ footer a{color:#dcd9ff!important;margin-right:18px;text-decoration:none}footer a
   .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .mbar .btn{padding:10px 8px;font-size:14px;min-height:46px}
 }
+@media(max-width:820px){body:has(#inp:focus) .mbar{display:none}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -281,14 +302,17 @@ footer a{color:#dcd9ff!important;margin-right:18px;text-decoration:none}footer a
     <div class="cta"><a class="btn sun" data-invite href="#">Sunucuna ekle</a><a class="btn ghost" href="#fiyatlar">Fiyatları gör</a></div>
     <p class="plans-line" id="chip"></p>
   </div>
-  <div class="demo" role="group" aria-label="Örnek Discord sohbeti">
+  <div class="demo" role="group" aria-label="XaIW demo">
     <div class="scenes" id="scenes"></div>
     <div class="win">
-      <div class="bar1"><span>#</span><b>genel-sohbet</b><em>Örnek görünüm</em></div>
-      <div class="msgs" id="msgs" aria-live="off"></div>
-      <div class="inp"><span id="typed"></span><span class="car"></span></div>
+      <div class="bar1"><span>#</span><b>genel-sohbet</b><em>Canlı demo</em></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="inp" id="form" autocomplete="off">
+        <input id="inp" type="text" placeholder="Bir komut yaz, örneğin /blackjack" aria-label="Komut yaz" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="submit" aria-label="Gönder"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-6.9l9-1.6-9-1.6V3.5L22 12z"/></svg></button>
+      </form>
     </div>
-    <p class="note">Bir komuta dokun, XaIW'in sohbette nasıl yanıt verdiğini gör.</p>
+    <p class="note">Demo tarayıcında çalışır: oyunları gerçekten oynayabilirsin. Müzik komutları sıra mantığını gösterir, ses çalmaz. Gerçek botta müzik sesli kanalda çalar.</p>
   </div>
 </div></div>
 
@@ -516,38 +540,127 @@ CONFIG.compare.map(r=>`<tr><td>${esc(r[0])}${r[4]==2?' <span class="soon b">Test
 CONFIG.faq.forEach(f=>$("faq").append(mk("details","f",`<summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>`)));
 $("tema").onclick=()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
 
-/* ===== Hero: canlı sohbet örneği ===== */
-const SCENES=[
- {tab:".play",user:["Elif","u1"],text:'<span class="cmd">.play</span> gece yolculuğu',bot:`<div class="emb"><h4>Şimdi çalıyor</h4><p>Gece Yolculuğu</p><div class="prog"><i></i></div><small>1:24 / 3:41, sırada 3 şarkı</small><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div>`},
- {tab:"/blackjack",user:["Can","u2"],text:'<span class="cmd">/blackjack</span>',bot:`<div class="emb y"><h4>Blackjack</h4><p>Sen</p><div class="cards">10♠ 8♦ = 18</div><p>Kurpiyer</p><div class="cards">K♥ ?</div><div class="btns"><span>Çek</span><span>Dur</span></div></div>`},
- {tab:"/istatistik",user:["Elif","u1"],text:'<span class="cmd">/istatistik</span>',bot:`<div class="emb g"><h4>Elif'in istatistikleri</h4><div class="two"><div><b>42 sa 15 dk</b><small>Ses süresi</small></div><div><b>3.280</b><small>Mesaj</small></div></div></div>`},
- {tab:"/maçözetleri",user:["Can","u2"],text:'<span class="cmd">/maçözetleri</span> lig:Süper Lig',bot:`<div class="emb"><h4>Maç özetleri</h4><p class="lg"><b>Süper Lig</b><br>Takım A - Takım B, 1 gün önce<br>Takım C - Takım D, 2 gün önce</p></div>`}
-];
+/* ===== Hero: tarayıcıda çalışan XaIW demosu ===== */
 (()=>{
- const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const tabs=$("scenes"),msgs=$("msgs"),typed=$("typed");
- const sleep=ms=>new Promise(r=>setTimeout(r,ms));
- let token=0,auto=true,cur=-1;
- SCENES.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s.tab;b.setAttribute("aria-pressed","false");b.onclick=()=>{auto=false;run(i)};tabs.append(b)});
- const initial=l=>(l||"X")[0];
- const userMsg=s=>mk("div","m",`<div class="av ${s.user[1]}">${initial(s.user[0])}</div><div><div class="who">${s.user[0]}<small>bugün 21:04</small></div>${s.text}</div>`);
- const botMsg=s=>mk("div","m",`<div class="av bt">X</div><div style="min-width:0"><div class="who">XaIW<span class="tag">BOT</span></div>${s.bot}</div>`);
- async function run(i){
-  const t=++token;cur=i;const s=SCENES[i];
-  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
-  msgs.innerHTML="";typed.textContent="";
-  const plain=s.text.replace(/<[^>]+>/g,"");
-  if(reduce){msgs.append(userMsg(s),botMsg(s));return}
-  for(let k=1;k<=plain.length;k++){typed.textContent=plain.slice(0,k);await sleep(42);if(t!==token)return}
-  await sleep(220);if(t!==token)return;
-  typed.textContent="";msgs.append(userMsg(s));
-  await sleep(450);if(t!==token)return;
-  const ty=mk("div","m",`<div class="av bt">X</div><div class="typing"><i></i><i></i><i></i></div>`);msgs.append(ty);
-  await sleep(750);if(t!==token)return;
-  ty.remove();msgs.append(botMsg(s));
-  if(auto){await sleep(5200);if(t===token&&auto)run((i+1)%SCENES.length)}
+ const msgs=$("msgs"),inp=$("inp"),form=$("form"),chips=$("scenes");
+ const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+ const tr=s=>s.toLocaleLowerCase("tr");
+ const scroll=()=>{msgs.scrollTop=msgs.scrollHeight};
+ const userMsg=t=>{const m=t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));const mm=m.match(/^([./]\S+)(.*)$/);
+  const el=mk("div","m",`<div class="av u1">S</div><div style="min-width:0"><div class="who">Sen<small>şimdi</small></div>${mm?`<span class="cmd">${mm[1]}</span>${mm[2]}`:m}</div>`);msgs.append(el);scroll()};
+ const bot=(html,cls)=>{const el=mk("div","m",`<div class="av bt">X</div><div style="min-width:0;flex:1"><div class="who">XaIW<span class="tag">BOT</span></div><div class="body">${html}</div></div>`);if(cls)el.className+=" "+cls;msgs.append(el);scroll();return el.querySelector(".body")};
+ const emb=(title,inner,cls="")=>`<div class="emb ${cls}"><h4>${title}</h4>${inner}</div>`;
+ const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+
+ /* ---- Müzik (ses çalmaz, sıra mantığı gerçek) ---- */
+ const SONGS=["Gece Yolculuğu","Yaz Akşamı","Sahil Yolu","Eski Plak","Mavi Sokak","Bir Başkadır Benim Memleketim","Yağmur Sonrası","Son Durak","Kırmızı Işık","Deniz Kenarı"];
+ const mus={q:[],now:null,loop:false,limit:25};
+ const title=a=>/^https?:/i.test(a)?"Bağlantıdan şarkı":a.replace(/\s+/g," ").replace(/^./,c=>c.toLocaleUpperCase("tr"));
+ function nowEmbed(extra=""){const s=mus.now;return emb("Şimdi çalıyor",`<p>${esc(s.t)}</p><div class="prog"><i></i></div><small class="tm"></small><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>${extra}`)}
+ function startNext(){
+  if(mus.now&&mus.loop)mus.q.unshift({t:mus.now.t,d:mus.now.d});
+  mus.now=mus.q.shift()||null;
+  if(!mus.now)return false;
+  mus.now.t0=Date.now();
+  const b=bot(nowEmbed(`<small>Sıra: ${mus.q.length} şarkı</small>`));
+  mus.now.el=b.querySelector(".emb");return true}
+ function playSong(t){
+  if(mus.q.length+(mus.now?1:0)>=mus.limit)return bot(emb("Kuyruk dolu",`<p>Basic planda kuyruk ${mus.limit} şarkıyla sınırlı. Pro'da 100, Premium'da sınırsız.</p>`,"y"));
+  const s={t,d:150+rnd(110)};
+  if(!mus.now){mus.q.push(s);startNext()}else{mus.q.push(s);bot(`Sıraya eklendi (#${mus.q.length}): <b>${esc(t)}</b>`)}}
+ setInterval(()=>{const s=mus.now;if(!s||!s.el||!s.el.isConnected)return;const e=(Date.now()-s.t0)/1000;
+  if(e>=s.d){if(!startNext()){bot("Sırada başka şarkı yok.");}return}
+  s.el.querySelector(".tm").textContent=fmt(e)+" / "+fmt(s.d);s.el.querySelector(".prog i").style.width=(e/s.d*100)+"%"},1000);
+
+ /* ---- Blackjack ---- */
+ const bj={};
+ const card=()=>({r:pick(["A","2","3","4","5","6","7","8","9","10","J","Q","K"]),s:pick(["♠","♥","♦","♣"])});
+ const val=h=>{let t=0,a=0;h.forEach(c=>{if(c.r==="A"){a++;t+=11}else t+=["J","Q","K"].includes(c.r)?10:+c.r});while(t>21&&a){t-=10;a--}return t};
+ const show=h=>h.map(c=>c.r+c.s).join(" ");
+ function bjHtml(done,msg){const d=bj.dealer;return `<p>Sen</p><div class="cards">${show(bj.me)} = ${val(bj.me)}</div><p>Kurpiyer</p><div class="cards">${done?show(d)+" = "+val(d):d[0].r+d[0].s+" ?"}</div>`+(msg?`<p style="margin-top:8px"><b>${msg}</b></p><div class="row"><button class="gb go" data-g="bj" data-a="new">Yeni el</button></div>`:`<div class="row"><button class="gb go" data-g="bj" data-a="hit">Çek</button><button class="gb" data-g="bj" data-a="stand">Dur</button></div>`)}
+ function bjStart(){bj.me=[card(),card()];bj.dealer=[card(),card()];
+  if(val(bj.me)===21){bj.body=bot(emb("Blackjack",bjHtml(true,"Blackjack! Kazandın.")," y wide"));return}
+  bj.body=bot(emb("Blackjack",bjHtml(false),"y wide"))}
+ function bjAct(a){
+  if(a==="new")return bjStart();
+  const render=(done,msg)=>{bj.body.innerHTML=emb("Blackjack",bjHtml(done,msg),"y wide")};
+  if(a==="hit"){bj.me.push(card());if(val(bj.me)>21)return render(true,"Battın, kurpiyer kazandı.");if(val(bj.me)===21)a="stand";else return render(false)}
+  if(a==="stand"){while(val(bj.dealer)<17)bj.dealer.push(card());const m=val(bj.me),d=val(bj.dealer);render(true,d>21?"Kurpiyer battı, kazandın!":m>d?"Kazandın!":m<d?"Kurpiyer kazandı.":"Berabere.")}}
+
+ /* ---- XOX ---- */
+ const xox={};
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const win=b=>{for(const l of lines)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return b[l[0]];return b.every(Boolean)?"d":null};
+ function xoxMove(b){const free=b.map((v,i)=>v?-1:i).filter(i=>i>=0);
+  for(const who of["O","X"])for(const i of free){const c=b.slice();c[i]=who;if(win(c)===who)return i}
+  if(!b[4])return 4;const cr=[0,2,6,8].filter(i=>!b[i]);return cr.length&&Math.random()<.7?pick(cr):pick(free)}
+ function xoxHtml(r){return `<p>${r?`<b>${r}</b>`:"Sıra sende (X)"}</p><div class="board">${xox.b.map((v,i)=>`<button class="gb ${v?v.toLowerCase():""}" data-g="xox" data-a="${i}" ${v||r?"disabled":""}>${v||""}</button>`).join("")}</div>${r?'<div class="row"><button class="gb go" data-g="xox" data-a="new">Yeni oyun</button></div>':""}`}
+ function xoxStart(){xox.b=Array(9).fill(null);xox.body=bot(emb("XOX",xoxHtml(),"wide"))}
+ function xoxAct(a){if(a==="new")return xoxStart();const i=+a;if(xox.b[i])return;xox.b[i]="X";let w=win(xox.b);
+  if(!w){xox.b[xoxMove(xox.b)]="O";w=win(xox.b)}
+  xox.body.innerHTML=emb("XOX",xoxHtml(w==="X"?"Kazandın!":w==="O"?"XaIW kazandı.":w==="d"?"Berabere.":null),"wide")}
+
+ /* ---- Taş kağıt makas ---- */
+ function tkmStart(){bot(emb("Taş Kağıt Makas",`<p>Seçimini yap</p><div class="row">${["Taş","Kağıt","Makas"].map(x=>`<button class="gb" data-g="tkm" data-a="${x}">${x}</button>`).join("")}</div>`,"wide"))}
+ function tkmAct(a,body){const o=["Taş","Kağıt","Makas"],b=pick(o);const w=a===b?"Berabere.":(a==="Taş"&&b==="Makas")||(a==="Kağıt"&&b==="Taş")||(a==="Makas"&&b==="Kağıt")?"Kazandın!":"XaIW kazandı.";
+  body.innerHTML=emb("Taş Kağıt Makas",`<p>Sen: <b>${a}</b>, XaIW: <b>${b}</b></p><p><b>${w}</b></p><div class="row"><button class="gb go" data-g="tkm" data-a="new">Tekrar oyna</button></div>`,"wide")}
+
+ /* ---- Adam asmaca ---- */
+ const hm={};const ALPHA="ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ".split("");
+ const WORDS=["KLAVYE","GİTAR","SUNUCU","MÜZİK","OYUNCU","TOPLULUK","KAHVE","YAZILIM","KULAKLIK","ŞARKI"];
+ const gallows=n=>["","  O","  O\n  |"," O\n/|"," O\n/|\\"," O\n/|\\\n/"," O\n/|\\\n/ \\"][n];
+ function hmHtml(r){const w=hm.w,shown=[...w].map(c=>hm.g.has(c)?c:"_").join(" ");
+  return `<div class="word">${shown}</div><div class="gal">${gallows(hm.miss)||" "}</div><p>Kalan hak: ${6-hm.miss}</p>${r?`<p><b>${r}</b></p><div class="row"><button class="gb go" data-g="hm" data-a="new">Yeni kelime</button></div>`:`<div class="kb">${ALPHA.map(c=>`<button class="gb ${hm.g.has(c)?(w.includes(c)?"hit":"miss"):""}" data-g="hm" data-a="${c}" ${hm.g.has(c)?"disabled":""}>${c}</button>`).join("")}</div>`}`}
+ function hmStart(){hm.w=pick(WORDS);hm.g=new Set;hm.miss=0;hm.body=bot(emb("Adam Asmaca",hmHtml(),"wide"))}
+ function hmAct(a){if(a==="new")return hmStart();hm.g.add(a);if(!hm.w.includes(a))hm.miss++;
+  const won=[...hm.w].every(c=>hm.g.has(c));
+  hm.body.innerHTML=emb("Adam Asmaca",hmHtml(won?"Bildin!":hm.miss>=6?"Kaybettin. Kelime: "+hm.w:null),"wide")}
+
+ /* ---- Komutlar ---- */
+ const ALIAS={p:"play",pl:"play",play:"play",s:"skip",sk:"skip",gec:"skip",skip:"skip",q:"queue",sira:"queue",queue:"queue",st:"stop",stop:"stop",g:"gel",cb:"gel",gel:"gel",l:"loop",tekrar:"loop",loop:"loop",r:"rnd",rnd:"rnd",rastgele:"rnd",rv:"rv",video:"rv",rastgelevideo:"rv",komutlar:"help",yardim:"help",help:"help"};
+ const NAMES=["Ayşe","Mehmet","Elif","Can","Deniz"];
+ const target=a=>a?a.replace(/^@/,""):pick(NAMES);
+ function run(text){
+  text=text.trim();if(!text)return;
+  userMsg(text);
+  if(!/^[./]/.test(text))return bot(`Komut yazman gerekiyor. Müzik için <span class="cmd">.play</span>, diğerleri için <span class="cmd">/</span> ile başla. Tüm liste için <span class="cmd">/komutlar</span>`);
+  const parts=text.slice(1).trim().split(/\s+/);const c=tr(parts[0]),args=parts.slice(1).join(" ");
+  const k=ALIAS[c]||c;
+  switch(k){
+   case"play":return args?playSong(title(args)):bot("Bir şarkı adı ya da bağlantı yaz. Örnek: <span class='cmd'>.play gece yolculuğu</span>");
+   case"rnd":return playSong(pick(SONGS));
+   case"rv":return bot("Gerçek botta bu komut sohbete rastgele komik bir video linki atar.");
+   case"skip":{if(!mus.now)return bot("Çalan şarkı yok.");let n=Math.max(1,Math.min(+args||1,25));const old=mus.now.t;mus.now.el&&mus.now.el.classList.remove("tm");
+     const loop=mus.loop;mus.loop=false;let last=old;for(let i=1;i<n&&mus.q.length;i++)last=mus.q.shift().t;
+     bot(`Atlandı: <b>${esc(old)}</b>${n>1?` ve ${Math.min(n,mus.q.length+n)-1} şarkı daha`:""}`);mus.now=null;mus.loop=loop;if(!startNext())bot("Sırada başka şarkı yok.");return}
+   case"queue":{if(!mus.now&&!mus.q.length)return bot("Sıra boş. <span class='cmd'>.play</span> ile şarkı ekle.");
+     return bot(emb("Sıra",`<p><b>Şimdi:</b> ${esc(mus.now?mus.now.t:"-")}${mus.loop?" (tekrar açık)":""}</p>${mus.q.length?`<p>${mus.q.map((s,i)=>`${i+1}. ${esc(s.t)}`).join("<br>")}</p>`:"<p>Sırada başka şarkı yok.</p>"}`))}
+   case"loop":mus.loop=!mus.loop;return bot(`Tekrar modu ${mus.loop?"açıldı":"kapatıldı"}.`);
+   case"stop":mus.now&&mus.now.el&&mus.now.el.classList.remove("tm");mus.now=null;mus.q=[];return bot("Müzik durduruldu ve bot kanaldan çıktı. Şarkıyı kaydedip <span class='cmd'>.gel</span> ile devam etmek Pro ve Premium planlarda var.");
+   case"gel":return bot("Kaydedilmiş şarkı yok. Şarkıyı kaydetme ve <span class='cmd'>.gel</span> ile devam etme Pro ve Premium planlarında.");
+   case"blackjack":case"bj":return bjStart();
+   case"xox":return xoxStart();
+   case"tkm":return tkmStart();
+   case"adamasmaca":case"asmaca":return hmStart();
+   case"dortbagla":case"gemibatir":return bot("Bu oyun demoda yok ama botta tam sürümü hazır. Sunucuna ekleyince <span class='cmd'>/"+k+"</span> ile oynayabilirsin.");
+   case"zar":return bot(emb("Zar",`<p>${esc(target(args))} adına zar atıldı: <b>${1+rnd(6)}</b></p>`));
+   case"askmetre":return bot(emb("Aşk Ölçer",`<p>${esc(target(args))} için sevgi seviyesi: <b>${rnd(11)}/10</b></p>`));
+   case"kedi":return bot(emb("Kedi Ölçer",`<p>${esc(target(args))} yüzde <b>${rnd(101)}</b> kedi.</p>`));
+   case"tokat":return bot(emb("Tokat",`<p><b>Sen</b>, ${esc(target(args))} kişisine tokat attı. (Gerçek botta GIF'li)</p>`));
+   case"istatistik":return bot(emb("Senin istatistiklerin",`<div class="two"><div><b>42 sa 15 dk</b><small>Ses süresi</small></div><div><b>3.280</b><small>Mesaj</small></div></div><small>Örnek veri</small>`,"g"));
+   case"siralama":return bot("Sunucu sıralaması Pro ve Premium planlarında. Basic'te kişisel istatistik (<span class='cmd'>/istatistik</span>) var.");
+   case"plan":return bot(emb("Sunucu planı: Basic",`<p>Kuyruk: ${mus.limit} şarkı<br>Giriş-çıkış kaydı: 7 gün<br>Oyunlar ve eğlence komutları dahil</p><small>Pro'da reklam yok ve kuyruk 100 şarkı.</small>`));
+   case"maçözetleri":case"macozetleri":return bot(emb("Maç özetleri",`<p class="lg"><b>Süper Lig</b><br>Takım A - Takım B, 1 gün önce<br>Takım C - Takım D, 2 gün önce</p><small>Örnek görünüm. Gerçek botta güncel özetler kanallardan çekilir.</small>`));
+   case"hosgeldin":case"kayit":return bot("Bu bir yönetici komutu. Gerçek botta <b>Sunucuyu Yönet</b> yetkisi olanlar ayarlayabilir.");
+   case"help":return bot(emb("Demoda deneyebileceğin komutlar",`<p class="help"><b>Müzik:</b> .play, .skip, .queue, .loop, .stop, .r<br><b>Oyun:</b> /blackjack, /xox, /tkm, /adamasmaca<br><b>Eğlence:</b> /zar, /askmetre, /kedi, /tokat<br><b>Sunucu:</b> /istatistik, /plan, /maçözetleri</p>`));
+   default:return bot(`Bu komutu tanımadım. Listeyi görmek için <span class="cmd">/komutlar</span> yaz.`);
+  }
  }
- run(0);
+ msgs.addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const g=b.dataset.g,a=b.dataset.a,body=b.closest(".body");
+  if(g==="bj")bjAct(a);else if(g==="xox")xoxAct(a);else if(g==="tkm")a==="new"?tkmStart():tkmAct(a,body);else if(g==="hm")hmAct(a)});
+ form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";run(v);inp.focus({preventScroll:true})});
+ ["/blackjack","/xox","/tkm","/adamasmaca",".play gece yolculuğu","/askmetre","/istatistik","/komutlar"].forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c.split(" ")[0];b.onclick=()=>run(c);chips.append(b)});
+ bot(`Merhaba, ben XaIW. Yukarıdan bir komuta dokun ya da kendin yaz. <span class="cmd">/blackjack</span> ve <span class="cmd">/xox</span> gibi oyunları gerçekten oynayabilirsin. Müzik komutlarında ses çalmaz, sıra ve atlama çalışır.`);
 })();
 </script>
 </body>
