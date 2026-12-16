@@ -1,15 +1,22 @@
-.btn{display:inline-block;background:var(--blurple);color:#fff!important;padding:13px 24px;border-radius:99px;font:600 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:#4752c4}.btn.alt{background:rgba(255,255,255,.18)}
-.ph{background:var(--blurple);color:#fff;border-radius:16px;padding:30px;margin-bottom:10px}
-.ph h1{color:#fff;margin:0}.ph .pr{font:800 42px "Bricolage Grotesque",sans-serif;margin:6px 0}.ph .pr small{font:500 16px Figtree;opacity:.9}
-.ph p{color:#eef0ff;margin:6px 0 20px}.ph .btn{background:#fff;color:#4752c4!important;margin:0 8px 8px 0}.ph .btn.alt{background:rgba(255,255,255,.18);color:#fff!important}
-.back{display:inline-block;margin-bottom:14px;text-decoration:none;font-weight:600}
-.ok,.no{list-style:none;padding:0}.ok li::before{content:"✓ ";color:#23a559;font-weight:800}.no li::before{content:"— ";color:var(--mute)}
-.ok li,.no li{padding:6px 0;border-bottom:1px solid var(--line)}
-.soon{display:inline-block;background:#fee75c;color:#2e3338;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff!important;padding:13px 26px;border-radius:999px;font:700 16px var(--body);text-decoration:none;border:2px solid var(--blue);cursor:pointer;min-height:48px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d);transform:translateY(-2px)}
+.ph{background:var(--blue);color:#fff;border-radius:28px;padding:36px 32px;margin-bottom:14px;position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,61,.3),transparent 65%);pointer-events:none}
+.ph h1{color:#fff;margin:0}.ph .pr{font:900 clamp(36px,7vw,52px) var(--disp);letter-spacing:-.04em;margin:10px 0}.ph .pr small{font:500 16px var(--body);letter-spacing:0;opacity:.9}
+.ph p{color:#e3e1ff;margin:6px 0 22px;max-width:34em}
+.ph .btn{background:var(--sun);border-color:var(--sun);color:#1a1500!important;margin:0 8px 8px 0;position:relative;z-index:1}
+.ph .btn:hover{background:#f2c500;border-color:#f2c500}
+.ph .btn.alt{background:transparent;border-color:rgba(255,255,255,.6);color:#fff!important}
+.ph .btn.alt:hover{background:rgba(255,255,255,.14)}
+.back{display:inline-block;margin-bottom:16px;text-decoration:none;font-weight:700}
+.ok,.no{list-style:none;padding:0}
+.ok li,.no li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.ok li::before{content:"";position:absolute;left:0;top:15px;width:18px;height:18px;border-radius:50%;background:#1fa968 center/11px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.no li::before{content:"—";position:absolute;left:3px;color:var(--mute)}
+.soon{display:inline-block;background:var(--sun);color:#1a1500;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px}
 .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.others a{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:600}
-.others a:hover{border-color:var(--blurple)}.others small{display:block;color:var(--mute);font-weight:400}
-details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{margin:8px 0 0}
-@media(max-width:600px){.ph{padding:22px}.ph .btn{display:block;text-align:center;margin-right:0}main{padding-top:26px}}
+.others a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)!important;font-weight:700;font-family:var(--disp);transition:transform .15s,border-color .15s}
+.others a:hover{border-color:var(--blue);transform:translateY(-2px)}.others small{display:block;color:var(--mute);font:400 15px var(--body);margin-top:4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{margin:8px 0 0}
+@media(max-width:600px){.ph{padding:26px 22px;border-radius:22px}.ph .btn{display:flex;margin-right:0}main{padding-top:26px}}
