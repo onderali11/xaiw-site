@@ -6,5 +6,6 @@ const q=s=>document.querySelectorAll(s);
 q("[data-invite]").forEach(e=>e.href=invite);
 q("[data-support]").forEach(e=>{e.href=C.support;e.target="_blank";e.rel="noopener"});
 q("[data-buy]").forEach(e=>{const u=C.buy[document.body.dataset.plan];e.href=u||C.support;e.target="_blank";e.rel="noopener";e.textContent=!C.paid?"Yakında, haber al":u?"Satın al":"Discord'dan satın al"});
+q("[data-soon]").forEach(e=>{if(C.paid)e.hidden=true});
 document.getElementById("yil").textContent=new Date().getFullYear();
 document.getElementById("tema").onclick=()=>{const d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
