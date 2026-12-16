@@ -1,5 +1,5 @@
 /* Plan sayfaları ayarı: index.html'deki CONFIG ile aynı bilgileri yaz */
-const C={clientId:"1576678371612561469",permissions:"271666240",support:"https://discord.gg/Z8WGUAqXJt",
+const C={clientId:"1576678371612561469",permissions:"271674432",support:"https://discord.gg/Z8WGUAqXJt",
   buy:{pro:"",premium:""},paid:false}; // paid: Pro/Premium satışa hazır olunca true yap // Shopier ürün linklerini buraya yaz
 const invite=C.clientId.startsWith("BURAYA")?C.support:`https://discord.com/oauth2/authorize?client_id=${C.clientId}&permissions=${C.permissions}&scope=bot%20applications.commands`;
 const q=s=>document.querySelectorAll(s);
