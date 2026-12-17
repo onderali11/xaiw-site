@@ -415,7 +415,7 @@ const CONFIG = {
   supportInvite: "https://discord.gg/Z8WGUAqXJt",
   instagram: "https://instagram.com/onderali11",
   youtube: "https://www.youtube.com/results?search_query=Ali+%C3%96nder",   // kanal linkin hazır olunca buraya yaz
-  paidLive: false,   // Pro/Premium gerçekten satışa hazır olunca true yap
+  paidLive: true,   // Pro/Premium satışta
   panelLive: false,   // panel ve ödeme hazır olunca true yap
   panelUrl: "https://panel.alanadiniz.com",
   why: [
@@ -474,8 +474,8 @@ const CONFIG = {
   ],
   plans: [
     {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
-    {name:"Pro", buyUrl:"", price:"₺49,90", note:"/ ay", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
-    {name:"Premium", buyUrl:"", price:"₺99,90", note:"/ ay", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık istatistik raporu (yakında)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
+    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık istatistik raporu (yakında)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
     ["Müzik (.play, .skip, .queue, .loop, .rastgele)",true,true,true,2],
@@ -523,6 +523,7 @@ const ext=(sel,url)=>document.querySelectorAll(sel).forEach(e=>{e.href=url;e.tar
 ext("[data-support]",CONFIG.supportInvite);ext("[data-insta]",CONFIG.instagram);ext("[data-yt]",CONFIG.youtube);
 $("chip").textContent=CONFIG.plans.map(p=>p.name+" "+(p.free?"ücretsiz":p.price+" "+p.note)).join(", ");
 if(!CONFIG.paidLive)$("paynote").textContent="Basic bugün ücretsiz kullanılabilir. Pro ve Premium planları hazırlanıyor, çıktığında duyuracağım. Haber almak ve sorularını sormak için Discord sunucuma katıl.";
+else $("paynote").textContent="Planlar 30 günlüktür ve otomatik yenilenmez. Ödeme Shopier üzerinden yapılır. Satın alırken sipariş notuna Discord sunucu ID'ni yaz, planın en geç 24 saat içinde aktif edilir.";
 $("yil").textContent=new Date().getFullYear();
 
 CONFIG.why.forEach(w=>$("why").append(mk("div","",`<h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>`)));
