@@ -41,6 +41,11 @@ img{max-width:100%}
 .btn:hover{background:var(--blue-d);border-color:var(--blue-d);transform:translateY(-2px)}
 .btn.sun{background:var(--sun);border-color:var(--sun);color:#03121d!important}
 .btn.sun:hover{background:var(--sun-d);border-color:var(--sun-d)}
+.btn.go{background:#22c55e;border-color:#22c55e;color:#03140a!important;box-shadow:0 6px 22px rgba(34,197,94,.35)}
+.btn.go:hover{background:#16a34a;border-color:#16a34a;box-shadow:0 8px 26px rgba(34,197,94,.45)}
+nav a.l.go{color:#16a34a!important;font-weight:700;background:rgba(34,197,94,.14)}
+html[data-theme=dark] nav a.l.go{color:#4ade80!important;background:rgba(74,222,128,.14)}
+nav a.l.go:hover{background:rgba(34,197,94,.26)}
 .btn.ghost{background:transparent;border-color:currentColor;color:inherit!important}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 .btn.line{background:transparent;color:var(--ink)!important;border-color:var(--line)}
@@ -288,7 +293,7 @@ footer a{color:#d6ecfa!important;margin-right:18px;text-decoration:none}footer a
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><i>X<img src="logo.png" alt="" onerror="this.remove()"></i>XaIW</a>
   <nav>
-    <a class="l" href="#muzik">Müzik</a><a class="l" href="#komutlar">Komutlar</a><a class="l" href="#fiyatlar">Fiyatlar</a><a class="l" href="#sss">SSS</a><a class="l" href="#iletisim">İletişim</a>
+    <a class="l" href="#muzik">Müzik</a><a class="l" href="#komutlar">Komutlar</a><a class="l go" href="#fiyatlar">Fiyatlar</a><a class="l" href="#sss">SSS</a><a class="l" href="#iletisim">İletişim</a>
     <button id="tema" aria-label="Temayı değiştir" title="Açık / koyu tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
     <a class="btn" data-invite href="#">Sunucuna ekle</a>
   </nav>
@@ -299,7 +304,7 @@ footer a{color:#d6ecfa!important;margin-right:18px;text-decoration:none}footer a
   <div>
     <h1><span>Müzik,</span><span>moderasyon</span><span>ve oyun.</span><span>Hepsi tek botta.</span></h1>
     <p class="sub">XaIW sunucunda müzik çalar, blackjack, adam asmaca ve dört bağla gibi oyunlar oynatır, eğlence komutları sunar. Slash komutlarla kullanılır, eklemesi bir dakika.</p>
-    <div class="cta"><a class="btn sun" data-invite href="#">Sunucuna ekle</a><a class="btn ghost" href="#fiyatlar">Fiyatları gör</a></div>
+    <div class="cta"><a class="btn sun" data-invite href="#">Sunucuna ekle</a><a class="btn go" href="#fiyatlar">Fiyatları gör</a></div>
     <p class="plans-line" id="chip"></p>
   </div>
   <div class="demo" role="group" aria-label="XaIW demo">
@@ -406,7 +411,7 @@ footer a{color:#d6ecfa!important;margin-right:18px;text-decoration:none}footer a
 </div></footer>
 
 <a class="btn float" data-support href="#">Soru sor</a>
-<div class="mbar"><a class="btn sun" data-invite href="#">Ekle</a><a class="btn line" href="#fiyatlar">Fiyatlar</a><a class="btn line" data-support href="#">Soru sor</a></div>
+<div class="mbar"><a class="btn sun" data-invite href="#">Ekle</a><a class="btn go" href="#fiyatlar">Fiyatlar</a><a class="btn line" data-support href="#">Soru sor</a></div>
 <script>
 /* ===== SADECE BURAYI DÜZENLE ===== */
 const CONFIG = {
