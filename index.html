@@ -556,7 +556,7 @@ const ext=(sel,url)=>document.querySelectorAll(sel).forEach(e=>{e.href=url;e.tar
 ext("[data-support]",CONFIG.supportInvite);ext("[data-insta]",CONFIG.instagram);ext("[data-yt]",CONFIG.youtube);
 $("chip").textContent=CONFIG.plans.map(p=>p.name+" "+(p.free?"ücretsiz":p.price+" "+p.note)).join(", ");
 if(!CONFIG.paidLive)$("paynote").textContent="Basic bugün ücretsiz kullanılabilir. Pro ve Premium planları hazırlanıyor, çıktığında duyuracağım. Haber almak ve sorularını sormak için Discord sunucuma katıl.";
-else $("paynote").textContent="Planlar 30 günlüktür ve otomatik yenilenmez. Ödeme Shopier üzerinden yapılır. Satın alırken sipariş notuna Discord sunucu ID'ni yaz. Plan genelde birkaç dakika içinde, en geç 24 saat içinde aktif edilir.";
+else $("paynote").textContent="Planlar 30 günlüktür ve otomatik yenilenmez. Ödeme Shopier üzerinden yapılır. Satın alırken sipariş notuna Discord sunucu ID'ni yaz (panel.xaiw.net/sunucum adresinden ID'yi kopyalayıp doğrudan satın alabilirsin). Plan genelde birkaç dakika içinde, en geç 24 saat içinde aktif edilir.";
 $("yil").textContent=new Date().getFullYear();
 
 CONFIG.why.forEach(w=>$("why").append(mk("div","",`<h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>`)));
