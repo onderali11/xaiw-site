@@ -796,7 +796,7 @@ function helpEmbed() {
           `\`${p}queue\` (\`${p}q\`): sırayı gösterir`,
           `\`${p}loop\` (\`${p}l\`): tekrar modunu açar/kapatır`,
           `\`${p}rastgele\` (\`${p}r\`): rastgele bir şarkı çalar`,
-          `\`${p}rv\`: sohbete rastgele komik bir video atar`,
+          `\`${p}rastgelevideo\` (\`${p}rv\`): sohbete rastgele komik bir video atar`,
           `\`${p}stop\` (\`${p}st\`) ve \`${p}gel\` (\`${p}g\`): durdur ve kaldığın yerden devam et (Pro)`,
         ].join('\n'),
       },
