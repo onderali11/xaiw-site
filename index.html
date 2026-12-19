@@ -498,7 +498,12 @@ const CONFIG = {
       ["/tokat","Sağ tık: Tokat At","Birine tokat atar (GIF'li)"],
       ["/askmetre","Sağ tık: Aşk Ölçer","Birini 10 üzerinden ne kadar sevdiğini ölçer"],
       ["/kedi","Sağ tık: Kedi Ölçer","Birinin yüzde kaç kedi olduğunu ölçer"],
-      ["/zar","Sağ tık: Zar At","Birinin adına zar atar"]
+      ["/zar","Sağ tık: Zar At","Birinin adına zar atar"],
+      ["/yazitura","İsteğe bağlı tahmin","Yazı tura atar"],
+      ["/8top","Soru sorarsın","Sihirli 8 top evet/hayır sorularına cevap verir"],
+      ["/slot","Animasyonlu","Slot makinesini çevirir"],
+      ["/sec","Virgülle ayır","Seçenekler arasından rastgele birini seçer"],
+      ["/dogrulukcesaret","İsteğe bağlı kişi","Doğruluk ya da cesaret sorusu getirir"]
     ]},
     {title:"Oyunlar", note:"Slash (/) ile başlatılır.", items:[
       ["/blackjack","Sağ tık: Blackjack Oyna","Kurpiyere karşı bahisli blackjack"],
@@ -507,11 +512,15 @@ const CONFIG = {
       ["/tkm","Rakibi sen seçersin","Taş kağıt makas"],
       ["/dortbagla","Rakibi sen seçersin","Dört Bağla"],
       ["/gemibatir","Rakibi sen seçersin","Gemi Batırma"],
-      ["/xox","Rakibi sen seçersin","XOX"]
+      ["/xox","Rakibi sen seçersin","XOX"],
+      ["/bilgi","Kanalda herkes katılır","Bilgi yarışması: 57 soru, 5 kategori, herkes 20 saniyede cevaplar"],
+      ["/hafiza","Tek kişilik","Hafıza oyunu: 8 çift kartı en az hamlede bul"],
+      ["/yazihizi","Kanalda herkes katılır","Çıkan cümleyi ilk doğru yazan kazanır, hız ölçülür"],
+      ["/sayitahmin","Kanalda herkes katılır","Botun tuttuğu sayıyı herkes birlikte bulmaya çalışır"]
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","Çekiliş (1 eşzamanlı) ve buton rolleri (1 panel, 3 rol)","Zamanlanmış duyuru (1 adet)","Tek tıkla doğrulama ve raid uyarısı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar (13 oyun ve yarışma), her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","Çekiliş (1 eşzamanlı) ve buton rolleri (1 panel, 3 rol)","Zamanlanmış duyuru (1 adet)","Tek tıkla doğrulama ve raid uyarısı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
     {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Çoklu kategorili destek talebi sistemi ve özel metinler","Çekilişte rol ve süre şartı, 10 eşzamanlı çekiliş, 5 rol paneli","Panelde son 7 gün istatistik grafikleri","10 zamanlanmış duyuru: başlıklı kutu, rol etiketi, haftalık tekrar","Doğrulamada soru, yeni hesap filtresi, raid olunca otomatik atma ya da susturma","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
     {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Talep istatistikleri (ilk yanıt ve çözüm süresi)","Panelde 60 güne kadar grafikler: üye sayısı, en aktif saat, kanal ve üyeler","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
@@ -521,7 +530,7 @@ const CONFIG = {
     ["Müzik kuyruğu","10 şarkı","100 şarkı","Sınırsız"],
     ["Bot müzik yokken ses kanalında","3 dk sonra çıkar","Kalır","Kalır"],
     ["Şarkıyı kaydet ve devam et (.stop / .gel)",false,true,true],
-    ["Oyunlar (Blackjack, Adam Asmaca, TKM, Dört Bağla, Gemi Batırma, XOX)",true,true,true],
+    ["Oyunlar (Blackjack, Adam Asmaca, TKM, Dört Bağla, Gemi Batırma, XOX, Bilgi Yarışması, Hafıza, Yazı Hızı, Sayı Tahmini)",true,true,true],
     ["Oyun başlatma sıklığı","Her oyun saatte 1 kez","Sınırsız","Sınırsız"],
     ["Toplu mesaj silme (/sil)",false,true,true],
     ["Eğlence komutları (tokat, aşk ve kedi ölçer, zar)",true,true,true],
