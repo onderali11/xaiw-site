@@ -453,7 +453,7 @@ const CONFIG = {
     {i:"📊",t:"Panelde istatistik grafikleri",d:"Web panelinde günlük mesaj, ses, giren ve çıkan üye grafikleri. Pro'da son 7 gün, Premium'da 60 güne kadar, üye sayısı eğrisi, en aktif saatler, kanallar ve üyeler."},
     {i:"🎁",t:"Çekiliş",d:"Butonla katılımlı çekilişler: ödül, süre ve kazanan sayısını belirle, bot süre bitince kazananı seçip duyursun. Yeniden çekme ve iptal desteklenir. Pro ve Premium'da rol ve sunucuda kalma süresi şartı, aynı anda 10 çekiliş."},
     {i:"🎭",t:"Buton rolleri",d:"Üyeler mesajdaki butona basarak rol alır, tekrar basarak bırakır. Paneller web panelinden kurulur. Yönetim yetkisi içeren roller güvenlik için engellenir. Pro ve Premium'da 5 panel ve panelde 25 rol."},
-    {i:"🏅",t:"Seviye ve XP sistemi",d:"Üyeler mesaj yazdıkça ve seste vakit geçirdikçe XP kazanır, seviye atlar. /seviye ve /liderlik ile sıralamayı görürler. Pro ve Premium'da seviyeye göre otomatik rol, ses XP'si ve paylaşılabilir bir liderlik sayfası açılır."},
+    {i:"🏅",t:"Seviye ve XP sistemi",d:"Üyeler mesaj yazdıkça ve seste vakit geçirdikçe XP kazanır, seviye atlar. /seviye yazan herkes kendi seviye kartını görür: avatar, mesaj ve ses seviyesi, sıra ve XP. Seviye atlayınca kart otomatik gelir. Herkes kartına hazır bir arka plan seçer, Pro ve Premium'da kendi resmini de yükler. Pro ve Premium'da ayrıca seviyeye göre otomatik rol, ses XP'si ve paylaşılabilir bir liderlik sayfası açılır."},
     {i:"🛡️",t:"Moderasyon araçları",d:"/ban, /at, /sustur, /uyar komutları rol sırasına ve yetkiye saygı duyar, her işlem kayıt kanalına yazılır. Bot davet linklerini siler. Pro ve Premium'da spam, küfür, yasaklı kelime, büyük harf ve toplu etiket filtreleri de çalışır, belirli sayıda uyarıya ulaşan üye otomatik susturulur."},
     {i:"🚪",t:"Giriş ve çıkış takibi",d:"Katılan ve ayrılan üyeleri seçtiğin log kanalına düzenli bir kayıt olarak bırakır."},
     {i:"🗂️",t:"Kendi kayıt yapısı",d:"Botun kendi log sistemi sunucu olaylarını düzenli tutar, ayrı bir log botuna ihtiyacın kalmaz."},
@@ -484,7 +484,8 @@ const CONFIG = {
       ["/guvenlik","Yönetici","Güvenlik durumunu gösterir (durum) ya da açık raid modunu kapatır (raidbitir)"],
       ["/duyuru","Yönetici","Zamanlanmış duyuruları listeler, şimdi gönderir ya da siler (kurulum web panelinden)"],
       ["/cekilis","Yönetici","Çekiliş başlatır, bitirir, yeniden çeker, iptal eder (baslat, bitir, tekrar, iptal, liste)"],
-      ["/seviye","Kısaltma: .seviye, .rank","Seviyeni, XP'ni ve sunucudaki sıranı gösterir"],
+      ["/seviye","Kısaltma: /rank, .seviye","Seviye kartını gösterir: mesaj ve ses seviyen, XP'in, sıran"],
+      ["/arkaplan","sec, yukle, sifirla","Kartının arka planını hazır tasarımlardan seç ya da kendi resmini yükle (Pro ve Premium)"],
       ["/liderlik","Kısaltma: .liderlik, .lb","Seviye liderlik tablosunun ilk 10'u"],
       ["/seviyeayar","Yönetici","Seviye sistemini açar ya da kapatır"],
       ["/hosgeldin","Yönetici","Yeni üyeleri karşılama mesajı ve otomatik rol"],
@@ -520,8 +521,8 @@ const CONFIG = {
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar (13 oyun ve yarışma), her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","Çekiliş (1 eşzamanlı) ve buton rolleri (1 panel, 3 rol)","Zamanlanmış duyuru (1 adet)","Tek tıkla doğrulama ve raid uyarısı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
-    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Çoklu kategorili destek talebi sistemi ve özel metinler","Çekilişte rol ve süre şartı, 10 eşzamanlı çekiliş, 5 rol paneli","Panelde son 7 gün istatistik grafikleri","10 zamanlanmış duyuru: başlıklı kutu, rol etiketi, haftalık tekrar","Doğrulamada soru, yeni hesap filtresi, raid olunca otomatik atma ya da susturma","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar (13 oyun ve yarışma), her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye kartı ve XP sistemi (/seviye, /liderlik), 5 hazır kart arka planı","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","Çekiliş (1 eşzamanlı) ve buton rolleri (1 panel, 3 rol)","Zamanlanmış duyuru (1 adet)","Tek tıkla doğrulama ve raid uyarısı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
+    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","10 hazır kart arka planı ve kendi resmini yükleme","Çoklu kategorili destek talebi sistemi ve özel metinler","Çekilişte rol ve süre şartı, 10 eşzamanlı çekiliş, 5 rol paneli","Panelde son 7 gün istatistik grafikleri","10 zamanlanmış duyuru: başlıklı kutu, rol etiketi, haftalık tekrar","Doğrulamada soru, yeni hesap filtresi, raid olunca otomatik atma ya da susturma","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
     {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Talep istatistikleri (ilk yanıt ve çözüm süresi)","Panelde 60 güne kadar grafikler: üye sayısı, en aktif saat, kanal ve üyeler","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
@@ -537,6 +538,8 @@ const CONFIG = {
     ["Adam asmaca sıralaması",false,true,true],
     ["Hoş geldin mesajı","Hazır mesaj","Özel + rol","Özel + rol"],
     ["Seviye ve XP sistemi (/seviye, /liderlik)",true,true,true],
+    ["Seviye kartı görseli, seviye atlayınca otomatik kart, hazır arka planlar (Basic 5, Pro ve Premium 10)",true,true,true],
+    ["Kart arka planına kendi resmini yükleme",false,true,true],
     ["Destek talepleri (ticket): tek kategori, 3 açık talep",true,true,true],
     ["Çoklu kategori, özel panel ve karşılama metni, sınırsız talep",false,true,true],
     ["Çekiliş ve buton rolleri: 1 çekiliş, 1 panel, 3 rol",true,true,true],
