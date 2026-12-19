@@ -42,6 +42,10 @@ html[data-theme=dark]{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.7 var(--body);transition:background .25s,color .25s}
+/* Arka plan filigranı: logonun X işareti, sayfa kaydırılırken sabit durur. Renk temaya göre değişir. */
+body::before{content:"";position:fixed;z-index:-1;pointer-events:none;left:50%;top:54%;width:min(92vw,780px);aspect-ratio:634/734;transform:translate(-50%,-50%);background:var(--ink);opacity:.05;-webkit-mask:url(filigran.png) center/contain no-repeat;mask:url(filigran.png) center/contain no-repeat}
+html[data-theme=light] body::before{opacity:.06}
+@media print{body::before{display:none}}
 h1,h2,h3{font-family:var(--disp);color:var(--ink);margin:0;line-height:1.1;letter-spacing:-.02em}
 a{color:var(--blue)}html[data-theme=dark] a{color:#7fd3ff}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
