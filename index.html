@@ -448,6 +448,8 @@ const CONFIG = {
     {i:"🎶",t:"Müzik",d:"YouTube ve Spotify linkleriyle ya da şarkı adıyla müzik çal. Sıra, atlama, tekrar ve kaldığın yerden devam etme desteği."},
     {i:"👋",t:"Yeni üyeleri karşılama",d:"Sunucuya gelen herkese özel mesaj ve otomatik rol ver. Mesajı ve kanalı kendine göre ayarla."},
     {i:"🎫",t:"Destek talepleri (ticket)",d:"Üye butona basar, bot yalnızca üyenin ve yetkililerin gördüğü özel bir kanal açar. Yetkililer talebi üstlenir, kapanınca yazışma kayıt kanalına ve üyeye DM ile gider. Pro ve Premium'da çoklu kategori ve özel metinler, Premium'da ilk yanıt süresi gibi istatistikler açılır."},
+    {i:"🛡️",t:"Doğrulama ve raid koruması",d:"Yeni üyeler butona basıp doğrulanınca rol alır. Kısa sürede çok üye katılırsa (raid) bot yöneticileri uyarır. Pro ve Premium'da doğrulamada soru, yeni hesap filtresi ve raid olunca katılanları otomatik atma ya da susturma."},
+    {i:"📣",t:"Zamanlanmış duyurular",d:"Duyuruyu bir kez yaz, bot belirlediğin gün ve saatte kanala göndersin: bir kez, her gün ya da haftanın seçtiğin günleri. Pro ve Premium'da başlıklı kutu, rol etiketi ve çok sayıda duyuru."},
     {i:"📊",t:"Panelde istatistik grafikleri",d:"Web panelinde günlük mesaj, ses, giren ve çıkan üye grafikleri. Pro'da son 7 gün, Premium'da 60 güne kadar, üye sayısı eğrisi, en aktif saatler, kanallar ve üyeler."},
     {i:"🎁",t:"Çekiliş",d:"Butonla katılımlı çekilişler: ödül, süre ve kazanan sayısını belirle, bot süre bitince kazananı seçip duyursun. Yeniden çekme ve iptal desteklenir. Pro ve Premium'da rol ve sunucuda kalma süresi şartı, aynı anda 10 çekiliş."},
     {i:"🎭",t:"Buton rolleri",d:"Üyeler mesajdaki butona basarak rol alır, tekrar basarak bırakır. Paneller web panelinden kurulur. Yönetim yetkisi içeren roller güvenlik için engellenir. Pro ve Premium'da 5 panel ve panelde 25 rol."},
@@ -478,6 +480,9 @@ const CONFIG = {
       ["/istatistik","Kişisel","Bir üyenin mesaj sayısı ve ses süresi"],
       ["/siralama","Pro ve Premium","Sunucunun mesaj ve ses sıralaması"],
       ["/destek","Yönetici ve yetkililer","Destek talebi sistemini kurar (kur, panel, kaldir), talepte kapat, ekle, cikar"],
+      ["/dogrulama","Yönetici","Doğrulama panelini kanala gönderir, doğrulanınca verilecek rolü ayarlar"],
+      ["/guvenlik","Yönetici","Güvenlik durumunu gösterir (durum) ya da açık raid modunu kapatır (raidbitir)"],
+      ["/duyuru","Yönetici","Zamanlanmış duyuruları listeler, şimdi gönderir ya da siler (kurulum web panelinden)"],
       ["/cekilis","Yönetici","Çekiliş başlatır, bitirir, yeniden çeker, iptal eder (baslat, bitir, tekrar, iptal, liste)"],
       ["/seviye","Kısaltma: .seviye, .rank","Seviyeni, XP'ni ve sunucudaki sıranı gösterir"],
       ["/liderlik","Kısaltma: .liderlik, .lb","Seviye liderlik tablosunun ilk 10'u"],
@@ -506,8 +511,8 @@ const CONFIG = {
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","Çekiliş (1 eşzamanlı) ve buton rolleri (1 panel, 3 rol)","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
-    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Çoklu kategorili destek talebi sistemi ve özel metinler","Çekilişte rol ve süre şartı, 10 eşzamanlı çekiliş, 5 rol paneli","Panelde son 7 gün istatistik grafikleri","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","Çekiliş (1 eşzamanlı) ve buton rolleri (1 panel, 3 rol)","Zamanlanmış duyuru (1 adet)","Tek tıkla doğrulama ve raid uyarısı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
+    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Çoklu kategorili destek talebi sistemi ve özel metinler","Çekilişte rol ve süre şartı, 10 eşzamanlı çekiliş, 5 rol paneli","Panelde son 7 gün istatistik grafikleri","10 zamanlanmış duyuru: başlıklı kutu, rol etiketi, haftalık tekrar","Doğrulamada soru, yeni hesap filtresi, raid olunca otomatik atma ya da susturma","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
     {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Talep istatistikleri (ilk yanıt ve çözüm süresi)","Panelde 60 güne kadar grafikler: üye sayısı, en aktif saat, kanal ve üyeler","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
@@ -528,6 +533,10 @@ const CONFIG = {
     ["Çekiliş ve buton rolleri: 1 çekiliş, 1 panel, 3 rol",true,true,true],
     ["Çekilişte rol ve süre şartı, 10 eşzamanlı çekiliş, 5 panel, panelde 25 rol",false,true,true],
     ["Talep istatistikleri (ilk yanıt süresi, çözüm süresi)",false,false,true],
+    ["Doğrulama butonu ve raid uyarısı",true,true,true],
+    ["Doğrulamada soru, yeni hesap filtresi, raid olunca otomatik atma ya da susturma",false,true,true],
+    ["Zamanlanmış duyuru: 1 adet, düz metin",true,true,true],
+    ["Zamanlanmış duyuru: 10 adet, başlıklı kutu, rol etiketi, haftalık",false,true,true],
     ["Panelde istatistik grafikleri: son 7 gün",false,true,true],
     ["Panelde 60 güne kadar grafik, üye sayısı, en aktif saat, kanal ve üye listesi",false,false,true],
     ["Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası",false,true,true],
