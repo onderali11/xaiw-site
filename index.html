@@ -429,7 +429,7 @@ footer a{color:#d6ecfa!important;margin-right:18px;text-decoration:none}footer a
 /* ===== SADECE BURAYI DÜZENLE ===== */
 const CONFIG = {
   clientId: "1576678371612561469",
-  permissions: "271674432",
+  permissions: "1099783302214",
   supportInvite: "https://discord.gg/Z8WGUAqXJt",
   instagram: "https://instagram.com/onderali11",
   youtube: "https://www.youtube.com/results?search_query=Ali+%C3%96nder",   // kanal linkin hazır olunca buraya yaz
@@ -448,6 +448,7 @@ const CONFIG = {
     {i:"🎶",t:"Müzik",d:"YouTube ve Spotify linkleriyle ya da şarkı adıyla müzik çal. Sıra, atlama, tekrar ve kaldığın yerden devam etme desteği."},
     {i:"👋",t:"Yeni üyeleri karşılama",d:"Sunucuya gelen herkese özel mesaj ve otomatik rol ver. Mesajı ve kanalı kendine göre ayarla."},
     {i:"🏅",t:"Seviye ve XP sistemi",d:"Üyeler mesaj yazdıkça ve seste vakit geçirdikçe XP kazanır, seviye atlar. /seviye ve /liderlik ile sıralamayı görürler. Pro ve Premium'da seviyeye göre otomatik rol, ses XP'si ve paylaşılabilir bir liderlik sayfası açılır."},
+    {i:"🛡️",t:"Moderasyon araçları",d:"/ban, /at, /sustur, /uyar komutları rol sırasına ve yetkiye saygı duyar, her işlem kayıt kanalına yazılır. Uyarı geçmişi tutulur. Pro ve Premium'da belirli sayıda uyarıya ulaşan üye otomatik susturulur."},
     {i:"🚪",t:"Giriş ve çıkış takibi",d:"Katılan ve ayrılan üyeleri seçtiğin log kanalına düzenli bir kayıt olarak bırakır."},
     {i:"🗂️",t:"Kendi kayıt yapısı",d:"Botun kendi log sistemi sunucu olaylarını düzenli tutar, ayrı bir log botuna ihtiyacın kalmaz."},
     {i:"🎙️",t:"Ses ve mesaj istatistikleri",d:"Üyenin sunucuya katıldığı günden beri sesli kanalda kaç dakika geçirdiğini ve kaç mesaj attığını tutar."},
@@ -476,7 +477,10 @@ const CONFIG = {
       ["/liderlik","Kısaltma: .liderlik, .lb","Seviye liderlik tablosunun ilk 10'u"],
       ["/seviyeayar","Yönetici","Seviye sistemini açar ya da kapatır"],
       ["/hosgeldin","Yönetici","Yeni üyeleri karşılama mesajı ve otomatik rol"],
-      ["/kayit","Yönetici","Giriş-çıkış kaydı ve geçmişi"]
+      ["/kayit","Yönetici","Giriş-çıkış kaydı ve geçmişi"],
+      ["/ban, /banac, /at","Üyeleri Yasakla / At yetkisi","Üyeyi yasakla, yasağı kaldır ya da sunucudan at. Sebep kayda yazılır"],
+      ["/sustur, /susturkaldir","Üyeleri Zaman Aşımına Uğrat yetkisi","Üyeyi 5 dakikadan 7 güne kadar sustur ya da susturmayı kaldır"],
+      ["/uyar, /uyarilar, /uyarisil","Üyeleri Zaman Aşımına Uğrat yetkisi","Üyeyi uyar, uyarı geçmişine bak ya da uyarı sil"]
     ]},
     {title:"Eğlence komutları", note:"Slash (/) ile kullanılır. Kullanıcıya sağ tık → Uygulamalar menüsünden de çalışırlar.", items:[
       ["/tokat","Sağ tık: Tokat At","Birine tokat atar (GIF'li)"],
@@ -495,8 +499,8 @@ const CONFIG = {
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
-    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
+    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Uyarılarda otomatik susturma","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
     {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
@@ -513,6 +517,8 @@ const CONFIG = {
     ["Hoş geldin mesajı","Hazır mesaj","Özel + rol","Özel + rol"],
     ["Seviye ve XP sistemi (/seviye, /liderlik)",true,true,true],
     ["Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası",false,true,true],
+    ["Moderasyon komutları (/ban, /at, /sustur, /uyar)",true,true,true],
+    ["Uyarılarda otomatik susturma",false,true,true],
     ["Giriş-çıkış kaydı","7 gün","30 gün","90 gün"],
     ["Ses ve mesaj istatistiği (kişisel)",true,true,true],
     ["Sunucu istatistik sıralaması",false,true,true],
