@@ -429,7 +429,7 @@ footer a{color:#d6ecfa!important;margin-right:18px;text-decoration:none}footer a
 /* ===== SADECE BURAYI DÜZENLE ===== */
 const CONFIG = {
   clientId: "1576678371612561469",
-  permissions: "1099783302214",
+  permissions: "1099783334998",
   supportInvite: "https://discord.gg/Z8WGUAqXJt",
   instagram: "https://instagram.com/onderali11",
   youtube: "https://www.youtube.com/results?search_query=Ali+%C3%96nder",   // kanal linkin hazır olunca buraya yaz
@@ -447,6 +447,7 @@ const CONFIG = {
   features: [
     {i:"🎶",t:"Müzik",d:"YouTube ve Spotify linkleriyle ya da şarkı adıyla müzik çal. Sıra, atlama, tekrar ve kaldığın yerden devam etme desteği."},
     {i:"👋",t:"Yeni üyeleri karşılama",d:"Sunucuya gelen herkese özel mesaj ve otomatik rol ver. Mesajı ve kanalı kendine göre ayarla."},
+    {i:"🎫",t:"Destek talepleri (ticket)",d:"Üye butona basar, bot yalnızca üyenin ve yetkililerin gördüğü özel bir kanal açar. Yetkililer talebi üstlenir, kapanınca yazışma kayıt kanalına ve üyeye DM ile gider. Pro ve Premium'da çoklu kategori ve özel metinler, Premium'da ilk yanıt süresi gibi istatistikler açılır."},
     {i:"🏅",t:"Seviye ve XP sistemi",d:"Üyeler mesaj yazdıkça ve seste vakit geçirdikçe XP kazanır, seviye atlar. /seviye ve /liderlik ile sıralamayı görürler. Pro ve Premium'da seviyeye göre otomatik rol, ses XP'si ve paylaşılabilir bir liderlik sayfası açılır."},
     {i:"🛡️",t:"Moderasyon araçları",d:"/ban, /at, /sustur, /uyar komutları rol sırasına ve yetkiye saygı duyar, her işlem kayıt kanalına yazılır. Bot davet linklerini siler. Pro ve Premium'da spam, küfür, yasaklı kelime, büyük harf ve toplu etiket filtreleri de çalışır, belirli sayıda uyarıya ulaşan üye otomatik susturulur."},
     {i:"🚪",t:"Giriş ve çıkış takibi",d:"Katılan ve ayrılan üyeleri seçtiğin log kanalına düzenli bir kayıt olarak bırakır."},
@@ -473,6 +474,7 @@ const CONFIG = {
       ["/maçözetleri","Lig seçebilirsin","Son 2 günün en yeni Süper Lig, Şampiyonlar Ligi, Konferans Ligi, Dünya Kupası, Premier Lig, La Liga ve Bundesliga maç özetleri"],
       ["/istatistik","Kişisel","Bir üyenin mesaj sayısı ve ses süresi"],
       ["/siralama","Pro ve Premium","Sunucunun mesaj ve ses sıralaması"],
+      ["/destek","Yönetici ve yetkililer","Destek talebi sistemini kurar (kur, panel, kaldir), talepte kapat, ekle, cikar"],
       ["/seviye","Kısaltma: .seviye, .rank","Seviyeni, XP'ni ve sunucudaki sıranı gösterir"],
       ["/liderlik","Kısaltma: .liderlik, .lb","Seviye liderlik tablosunun ilk 10'u"],
       ["/seviyeayar","Yönetici","Seviye sistemini açar ya da kapatır"],
@@ -500,9 +502,9 @@ const CONFIG = {
     ]}
   ],
   plans: [
-    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
-    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
-    {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Özel destek kanalı","Yeni özelliklere erken erişim"]}
+    {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","Seviye ve XP sistemi (/seviye, /liderlik)","Moderasyon komutları (/ban, /at, /sustur, /uyar)","Davet linki filtresi","Destek talebi (ticket) sistemi: 1 kategori","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
+    {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası","Çoklu kategorili destek talebi sistemi ve özel metinler","Uyarılarda otomatik susturma","Spam, küfür, kelime, büyük harf ve etiket filtreleri","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
+    {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Talep istatistikleri (ilk yanıt ve çözüm süresi)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
     ["Müzik (.play, .skip, .queue, .loop, .rastgele)",true,true,true],
@@ -517,6 +519,9 @@ const CONFIG = {
     ["Adam asmaca sıralaması",false,true,true],
     ["Hoş geldin mesajı","Hazır mesaj","Özel + rol","Özel + rol"],
     ["Seviye ve XP sistemi (/seviye, /liderlik)",true,true,true],
+    ["Destek talepleri (ticket): tek kategori, 3 açık talep",true,true,true],
+    ["Çoklu kategori, özel panel ve karşılama metni, sınırsız talep",false,true,true],
+    ["Talep istatistikleri (ilk yanıt süresi, çözüm süresi)",false,false,true],
     ["Seviye rol ödülleri, ses XP ve herkese açık liderlik sayfası",false,true,true],
     ["Moderasyon komutları (/ban, /at, /sustur, /uyar)",true,true,true],
     ["Uyarılarda otomatik susturma",false,true,true],
