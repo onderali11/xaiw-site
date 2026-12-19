@@ -24,9 +24,9 @@ const PREFIX = process.env.PREFIX || '.';
 
 const PLANS = {
   // gameCdMin: her oyun için sunucu başına bekleme (dakika), idleMs: müzik yokken sesten çıkma süresi (0 = çıkmaz)
-  basic:   { name: 'Basic',   queue: 10,       save: false, custom: false, logDays: 7,  top: false, ads: true,  gameCdMin: 60, idleMs: 3 * 60_000, purge: false },
-  pro:     { name: 'Pro',     queue: 100,      save: true,  custom: true,  logDays: 30, top: true,  ads: false, gameCdMin: 0,  idleMs: 0,           purge: true  },
-  premium: { name: 'Premium', queue: Infinity, save: true,  custom: true,  logDays: 90, top: true,  ads: false, gameCdMin: 0,  idleMs: 0,           purge: true  },
+  basic:   { name: 'Basic',   queue: 10,       save: false, custom: false, logDays: 7,  top: false, ads: true,  gameCdMin: 60, idleMs: 3 * 60_000, purge: false, report: false },
+  pro:     { name: 'Pro',     queue: 100,      save: true,  custom: true,  logDays: 30, top: true,  ads: false, gameCdMin: 0,  idleMs: 0,           purge: true,  report: false },
+  premium: { name: 'Premium', queue: Infinity, save: true,  custom: true,  logDays: 90, top: true,  ads: false, gameCdMin: 0,  idleMs: 0,           purge: true,  report: true  },
 };
 
 // ---------- Veri ----------
@@ -255,6 +255,21 @@ const definitions = [
     .toJSON(),
 
   new SlashCommandBuilder()
+    .setName('rapor')
+    .setDescription('Haftalık ve aylık sunucu raporu ayarları (Premium)')
+    .setDefaultMemberPermissions(manage)
+    .addSubcommand((sc) =>
+      sc
+        .setName('kanal')
+        .setDescription('Raporların gönderileceği kanalı seç ve raporu aç')
+        .addChannelOption((o) => o.setName('kanal').setDescription('Rapor kanalı').setRequired(true))
+    )
+    .addSubcommand((sc) => sc.setName('kapat').setDescription('Otomatik raporları kapat'))
+    .addSubcommand((sc) => sc.setName('ac').setDescription('Otomatik raporları yeniden aç'))
+    .addSubcommand((sc) => sc.setName('simdi').setDescription('Son 7 günün raporunu şimdi gönder'))
+    .toJSON(),
+
+  new SlashCommandBuilder()
     .setName('istatistik')
     .setDescription('Bir üyenin ses ve mesaj istatistiğini göster')
     .addUserOption((o) => o.setName('kullanici').setDescription('Üye (boşsa sen)'))
@@ -342,6 +357,7 @@ async function handleInteraction(i) {
       case 'istatistik': await cmdStats(i); break;
       case 'siralama': await cmdTop(i); break;
       case 'sil': await cmdPurge(i); break;
+      case 'rapor': await cmdRapor(i); break;
     }
   } catch (err) {
     console.error('Sunucu komut hatası:', i.commandName, err);
@@ -537,6 +553,7 @@ async function cmdPlan(i) {
         `🎮 Oyunlar: ${p.gameCdMin ? `her oyun saatte **1 kez**` : '**Sınırsız**'}`,
         `🔊 Boşta kalma: ${p.idleMs ? `müzik yokken **${Math.round(p.idleMs / 60000)} dk** sonra ses kanalından çıkar` : 'Müzik yokken kanalda kalır'}`,
         `🧹 Toplu mesaj silme (/sil): ${yes(p.purge)}`,
+        `📈 Haftalık ve aylık sunucu raporu (/rapor): ${yes(p.report)}`,
         `📢 Reklam: ${p.ads ? '6 saatte bir tanıtım mesajı (Pro ve Premium\'da yok)' : 'Yok'}`,
       ]
         .filter(Boolean)
@@ -597,6 +614,7 @@ function renderWelcome(template, member, guild) {
 
 async function onMemberAdd(member) {
   const guild = member.guild;
+  if (!member.user.bot) bumpDaily(guild.id, { j: 1 });
   const g = db.guilds[guild.id];
   if (!g) return;
   const plan = getPlan(guild.id);
@@ -642,6 +660,7 @@ function logEvent(guild, g, type, user, extraTs) {
 }
 
 async function onMemberRemove(member) {
+  if (!member.user.bot) bumpDaily(member.guild.id, { l: 1 });
   const g = db.guilds[member.guild.id];
   if (!g || !g.log) return;
   logEvent(member.guild, g, 'leave', member.user);
@@ -694,7 +713,26 @@ function addStat(guildId, userId, field, amount) {
   const g = G(guildId);
   if (!g.stats[userId]) g.stats[userId] = { m: 0, v: 0 };
   g.stats[userId][field] += amount;
+  bumpDaily(guildId, { [field]: amount }, userId);
   saveSoon();
+}
+
+// Sunucu raporları için günlük toplamlar: m mesaj, v ses (sn), j giren, l çıkan.
+// Üye bazlı günlük sayılar yalnızca Premium sunucularda ve en fazla 70 gün tutulur ("en aktif üyeler" için).
+function bumpDaily(guildId, patch, userId) {
+  const g = G(guildId);
+  if (!g.daily) g.daily = {};
+  const k = dayKey(Date.now());
+  const d = g.daily[k] || (g.daily[k] = { m: 0, v: 0, j: 0, l: 0 });
+  for (const [f, n] of Object.entries(patch)) d[f] = (d[f] || 0) + n;
+  if (userId && (patch.m || patch.v) && getTier(guildId) === 'premium') {
+    if (!d.u) d.u = {};
+    if (d.u[userId] || Object.keys(d.u).length < 500) {
+      const u = d.u[userId] || (d.u[userId] = [0, 0]);
+      u[0] += patch.m || 0;
+      u[1] += patch.v || 0;
+    }
+  }
 }
 
 function onMessage(message) {
@@ -730,6 +768,11 @@ function flushVoice() {
 }
 
 function prune() {
+  const oldest = dayKey(Date.now() - 70 * DAY);
+  for (const g of Object.values(db.guilds)) {
+    if (!g || !g.daily) continue;
+    for (const k of Object.keys(g.daily)) if (k < oldest) delete g.daily[k];
+  }
   for (const [id, g] of Object.entries(db.guilds)) {
     if (!g || !g.events) continue;
     const since = Date.now() - getPlan(id).logDays * DAY;
@@ -806,6 +849,7 @@ function helpEmbed() {
           '`/hosgeldin ayarla` `/hosgeldin kapat`: yeni üyeleri karşılama',
           '`/kayit ayarla` `/kayit kapat` `/kayit gecmis`: giriş-çıkış kaydı',
           '`/sil son` `/sil bugun` `/sil kullanici`: toplu mesaj silme (Pro, Mesajları Yönet yetkisi)',
+          '`/rapor kanal` `/rapor kapat` `/rapor ac` `/rapor simdi`: haftalık ve aylık sunucu raporu (Premium)',
         ].join('\n'),
       },
       {
@@ -1074,7 +1118,7 @@ function panelOverview(bot) {
 // Plan değişince (panelden verme / uzatma / silme) sunucuya hangi planda olduğunu bildir
 const PLAN_TEXT = {
   pro: 'Reklamlar kalktı • Müzik sırası 100 şarkı • Oyunlarda bekleme yok • `/sil` ile mesaj temizleme • Bot ses kanalında müzik bitince de kalır',
-  premium: 'Reklamlar kalktı • Sınırsız müzik sırası • Oyunlarda bekleme yok • `/sil` ile mesaj temizleme • Bot ses kanalında müzik bitince de kalır • En uzun log geçmişi',
+  premium: 'Reklamlar kalktı • Sınırsız müzik sırası • Oyunlarda bekleme yok • `/sil` ile mesaj temizleme • Bot ses kanalında müzik bitince de kalır • En uzun log geçmişi • Haftalık ve aylık sunucu raporu (`/rapor`)',
   basic: 'Reklamlar 6 saatte bir gösterilir • Müzik sırası 10 şarkı • Her oyun saatte bir oynanabilir • Bot müzik bitince 3 dk sonra ses kanalından çıkar',
 };
 
@@ -1339,6 +1383,170 @@ async function reportTick(bot) {
   }
 }
 
+// ---------- Premium sunucu raporu (haftalık / aylık) ----------
+const DAYS_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+function sumDaily(g, from, to) {
+  const out = { m: 0, v: 0, j: 0, l: 0, users: {}, perDay: {} };
+  for (const [k, d] of Object.entries((g && g.daily) || {})) {
+    const ms = Date.parse(k + 'T00:00:00+03:00');
+    if (!(ms >= from && ms < to)) continue;
+    out.m += d.m || 0;
+    out.v += d.v || 0;
+    out.j += d.j || 0;
+    out.l += d.l || 0;
+    out.perDay[k] = d.m || 0;
+    for (const [uid, [um, uv]] of Object.entries(d.u || {})) {
+      const u = out.users[uid] || (out.users[uid] = [0, 0]);
+      u[0] += um;
+      u[1] += uv;
+    }
+  }
+  return out;
+}
+
+const pctChange = (cur, prev) => {
+  if (!prev) return cur ? ' (yeni)' : '';
+  const p = Math.round(((cur - prev) / prev) * 100);
+  return p === 0 ? ' (aynı)' : ` (${p > 0 ? '▲' : '▼'} %${Math.abs(p)})`;
+};
+
+function buildGuildReport(guild, range) {
+  const g = db.guilds[guild.id] || {};
+  const cur = sumDaily(g, range.from, range.to);
+  const prev = sumDaily(g, range.prevFrom, range.from);
+  const last = range.to - 1;
+  const period = dayKey(range.from) === dayKey(last) ? fmtDay(range.from) : `${fmtDay(range.from)} – ${fmtDay(last)}`;
+  const net = cur.j - cur.l;
+  const top = (idx) =>
+    Object.entries(cur.users)
+      .filter(([, u]) => u[idx] > 0)
+      .sort((a, b) => b[1][idx] - a[1][idx])
+      .slice(0, 5)
+      .map(([id, u], n) => `${n + 1}. <@${id}> · ${idx === 0 ? u[0].toLocaleString('tr-TR') + ' mesaj' : fmtDuration(u[1])}`)
+      .join('\n');
+  const bestDay = Object.entries(cur.perDay).sort((a, b) => b[1] - a[1])[0];
+  const e = new EmbedBuilder()
+    .setColor(0x1676d6)
+    .setTitle(`📈 ${range.label} · ${period}`)
+    .setAuthor({ name: guild.name })
+    .addFields(
+      { name: 'Üyeler', value: `Giren: **${cur.j}**\nÇıkan: **${cur.l}**\nNet: **${net >= 0 ? '+' : ''}${net}**\nToplam: **${(guild.memberCount || 0).toLocaleString('tr-TR')}**`, inline: true },
+      {
+        name: 'Etkinlik',
+        value: `💬 **${cur.m.toLocaleString('tr-TR')}** mesaj${pctChange(cur.m, prev.m)}\n🎙️ **${fmtDuration(cur.v)}** ses${pctChange(cur.v, prev.v)}` + (bestDay && bestDay[1] > 0 ? `\n📅 En hareketli gün: **${DAYS_TR[trShift(Date.parse(bestDay[0] + 'T00:00:00+03:00')).getUTCDay()]}**` : ''),
+        inline: true,
+      }
+    );
+  const tm = top(0);
+  const tv = top(1);
+  if (tm) e.addFields({ name: '🏆 En çok mesaj yazanlar', value: tm.slice(0, 1024) });
+  if (tv) e.addFields({ name: '🎧 Seste en çok kalanlar', value: tv.slice(0, 1024) });
+  if (!cur.m && !cur.v && !cur.j && !cur.l) e.setDescription('Bu dönemde kayıtlı etkinlik yok. Sayım, bot sunucuya eklendiği ve Premium olduğu andan itibaren tutulur.');
+  e.setFooter({ text: 'Premium plana dahildir · Kanal: /rapor kanal · Kapatmak için: /rapor kapat' });
+  return e;
+}
+
+function pickReportChannel(guild) {
+  const g = db.guilds[guild.id] || {};
+  const me = guild.members.me;
+  const set = g.reportCh && guild.channels.cache.get(g.reportCh);
+  if (set && canSendIn(set, me)) return set;
+  return pickAdChannel(guild);
+}
+
+async function sendGuildReport(guild, range) {
+  const ch = pickReportChannel(guild);
+  if (!ch) return false;
+  await ch.send({ embeds: [buildGuildReport(guild, range)], allowedMentions: { parse: [] } });
+  return true;
+}
+
+// Her saat: Premium sunucuların haftalık (pazartesi 09:00) ve aylık (ayın 1'i 09:00) raporu.
+// Premium'a yeni geçen sunucuda sayaç o anki döneme ayarlanır, ilk rapor bir sonraki dönemde gider (boş rapor atılmaz).
+async function guildReportTick(bot) {
+  const now = Date.now();
+  const t = trShift(now);
+  const y = t.getUTCFullYear(), m = t.getUTCMonth(), d = t.getUTCDate();
+  const today = trMidnight(y, m, d);
+  let monday = today - ((t.getUTCDay() + 6) % 7) * DAY;
+  if (now < monday + 9 * 3600_000) monday -= 7 * DAY;
+  const wKey = dayKey(monday);
+  let first = trMidnight(y, m, 1);
+  if (now < first + 9 * 3600_000) {
+    const pm = trShift(first - DAY);
+    first = trMidnight(pm.getUTCFullYear(), pm.getUTCMonth(), 1);
+  }
+  const mKey = dayKey(first);
+  const pm1 = trShift(first - DAY);
+  const monthFrom = trMidnight(pm1.getUTCFullYear(), pm1.getUTCMonth(), 1);
+  const pm2 = trShift(monthFrom - DAY);
+  const monthPrevFrom = trMidnight(pm2.getUTCFullYear(), pm2.getUTCMonth(), 1);
+
+  for (const guild of bot.guilds.cache.values()) {
+    try {
+      const g = db.guilds[guild.id];
+      if (!g || getTier(guild.id) !== 'premium' || g.reportOff) continue;
+      if (!g.rep) {
+        g.rep = { w: wKey, m: mKey };
+        saveSoon();
+        continue;
+      }
+      if (g.rep.w !== wKey) {
+        g.rep.w = wKey; // başarısız olsa da bir sonraki dönemi bekle, her saat tekrar denenip spam olmasın
+        saveSoon();
+        await sendGuildReport(guild, { label: 'Haftalık sunucu raporu', from: monday - 7 * DAY, to: monday, prevFrom: monday - 14 * DAY });
+      }
+      if (g.rep.m !== mKey) {
+        g.rep.m = mKey;
+        saveSoon();
+        await sendGuildReport(guild, { label: 'Aylık sunucu raporu', from: monthFrom, to: first, prevFrom: monthPrevFrom });
+      }
+    } catch (err) {
+      console.error('Sunucu raporu hatası:', guild.name, err.message);
+    }
+  }
+}
+
+const reportCooldown = new Map(); // guildId -> son /rapor simdi zamanı
+
+async function cmdRapor(i) {
+  if (!needManage(i)) return;
+  if (getTier(i.guild.id) !== 'premium') {
+    return reply(i, '🔒 Haftalık ve aylık sunucu raporu **Premium** plan özelliği. Planlar için: ' + SITE);
+  }
+  const g = G(i.guild.id);
+  const sub = i.options.getSubcommand();
+  if (sub === 'kanal') {
+    const ch = i.options.getChannel('kanal');
+    const full = i.guild.channels.cache.get(ch.id);
+    if (!canSendIn(full, i.guild.members.me)) return reply(i, 'Bu kanala mesaj gönderemiyorum. Botun **Kanalı Gör** ve **Mesaj Gönder** yetkisi olmalı.');
+    g.reportCh = ch.id;
+    delete g.reportOff;
+    saveSoon();
+    return reply(i, `✅ Haftalık (pazartesi 09:00) ve aylık (ayın 1'i 09:00) raporlar <#${ch.id}> kanalına gönderilecek.`);
+  }
+  if (sub === 'kapat') {
+    g.reportOff = true;
+    saveSoon();
+    return reply(i, '✅ Otomatik raporlar kapatıldı. Yeniden açmak için `/rapor ac`.');
+  }
+  if (sub === 'ac') {
+    delete g.reportOff;
+    saveSoon();
+    return reply(i, '✅ Otomatik raporlar açıldı. Haftalık rapor pazartesi 09:00\'da, aylık rapor ayın 1\'inde 09:00\'da gelir.');
+  }
+  if (sub === 'simdi') {
+    const last = reportCooldown.get(i.guild.id) || 0;
+    if (Date.now() - last < 10 * 60_000) return reply(i, 'Raporu en fazla 10 dakikada bir isteyebilirsin. Biraz sonra tekrar dene.');
+    reportCooldown.set(i.guild.id, Date.now());
+    const t = trShift(Date.now());
+    const today = trMidnight(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+    const ok = await sendGuildReport(i.guild, { label: 'Son 7 gün', from: today - 6 * DAY, to: today + DAY, prevFrom: today - 13 * DAY }).catch(() => false);
+    return reply(i, ok ? '✅ Rapor gönderildi.' : 'Rapor gönderilemedi. `/rapor kanal` ile botun yazabileceği bir kanal seç.');
+  }
+}
+
 function init(bot) {
   bot.on('guildMemberAdd', (m) => onMemberAdd(m).catch((e) => console.error('Üye giriş hatası:', e.message)));
   bot.on('guildMemberRemove', (m) => onMemberRemove(m).catch((e) => console.error('Üye çıkış hatası:', e.message)));
@@ -1389,6 +1597,8 @@ function init(bot) {
     prune();
     setTimeout(() => reportTick(bot), 300_000).unref();
     setInterval(() => reportTick(bot), 3600_000).unref();
+    setTimeout(() => guildReportTick(bot), 330_000).unref();
+    setInterval(() => guildReportTick(bot), 3600_000).unref();
   });
 
   const shutdown = () => {
@@ -1401,7 +1611,7 @@ function init(bot) {
 }
 
 module.exports = {
-  __test: { reportTick, expiryTick, backupTick, collectMessages, todayStartTR, cmdPurge },
+  __test: { guildReportTick, buildGuildReport, reportTick, expiryTick, backupTick, collectMessages, todayStartTR, cmdPurge },
   definitions,
   init,
   handleInteraction,

@@ -477,7 +477,7 @@ const CONFIG = {
   plans: [
     {name:"Basic", free:true, price:"₺0", note:"ücretsiz", items:["Müzik, 10 şarkılık kuyruk","Tüm oyunlar, her oyun saatte 1 kez","Eğlence komutları","Hazır hoş geldin mesajı","7 günlük giriş-çıkış kaydı","Topluluk desteği","Müzik yokken 3 dk sonra ses kanalından çıkar","6 saatte bir xaiw.net tanıtım mesajı (reklam)"]},
     {name:"Pro", buyUrl:"https://www.shopier.com/XaIW/54324414", price:"₺49,90", note:"/ 30 gün", popular:true, items:["Basic'teki her şey","Reklam yok","100 şarkılık kuyruk","Oyunlarda bekleme yok","Bot ses kanalında kalır","Toplu mesaj silme (/sil)","Şarkıyı kaydet ve devam et (.stop / .gel)","Özel hoş geldin mesajı ve otomatik rol","30 günlük giriş-çıkış kaydı","Adam asmaca sıralaması","Öncelikli destek"]},
-    {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık istatistik raporu (yakında)","Özel destek kanalı","Yeni özelliklere erken erişim"]}
+    {name:"Premium", buyUrl:"https://www.shopier.com/XaIW/54324463", price:"₺99,90", note:"/ 30 gün", items:["Pro'daki her şey","Sınırsız müzik kuyruğu","90 günlük giriş-çıkış kaydı","Haftalık ve aylık sunucu raporu","Özel destek kanalı","Yeni özelliklere erken erişim"]}
   ],
   compare: [
     ["Müzik (.play, .skip, .queue, .loop, .rastgele)",true,true,true],
@@ -494,7 +494,7 @@ const CONFIG = {
     ["Giriş-çıkış kaydı","7 gün","30 gün","90 gün"],
     ["Ses ve mesaj istatistiği (kişisel)",true,true,true],
     ["Sunucu istatistik sıralaması",false,true,true],
-    ["Haftalık ve aylık rapor",false,false,true,1],
+    ["Haftalık ve aylık sunucu raporu",false,false,true],
     ["Reklam (xaiw.net tanıtım mesajı)","6 saatte 1 mesaj","Yok","Yok"],
     ["Destek","Topluluk","Öncelikli","Özel kanal"],
     ["Yeni özelliklere erken erişim",false,false,true]
@@ -502,7 +502,7 @@ const CONFIG = {
   road: [
     ["Müzik","Müzik çalışıyor ve geliştirilmeye devam ediyor. YouTube erişimi sürekli izleniyor ve otomatik düzeltiliyor."],
     ["Hoş geldin mesajı ve giriş-çıkış kaydı","Yayında: /hosgeldin ve /kayit komutlarıyla ayarlanır."],
-    ["Ses ve mesaj istatistiği","Yayında: /istatistik ve (Pro) /siralama komutlarıyla görürsün. Haftalık ve aylık rapor yakında."],
+    ["Ses ve mesaj istatistiği","Yayında: /istatistik ve (Pro) /siralama komutlarıyla görürsün. Premium sunucular haftalık ve aylık rapor alır (/rapor)."],
     ["Web paneli ve online ödeme","Ayarları panelden yönetme ve Pro/Premium planları geliyor."],
     ["Yeni oyunlar","Mevcut oyunlara yenileri eklenecek."]
   ],
